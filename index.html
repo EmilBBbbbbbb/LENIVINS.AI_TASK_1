@@ -1,0 +1,2580 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaSkill — Переход на собственный отдел продаж: расчёт и рекомендация</title>
+  <meta name="description" content="Интерактивный отчёт-дашборд для коммерческого директора NovaSkill: динамика потока, узкие места аутсорсинга, воронка продаж, калькулятор штата и план поэтапного перехода." />
+  <meta property="og:title" content="NovaSkill — Отчёт по переходу на собственный отдел продаж" />
+  <meta property="og:description" content="Интерактивный расчёт штата (7 в смене, 10 база 5/2, 12 с резервом) и рекомендация по переходу за 30–40 секунд." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M8 22V14M16 22V10M24 22V16' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+
+      --accent-hot: #ea580c;
+      --accent-hot-soft: #fff7ed;
+      --accent-hot-border: #fed7aa;
+
+      --balance: #059669;
+      --balance-soft: #ecfdf5;
+      --balance-border: #a7f3d0;
+
+      --deficit: #dc2626;
+      --deficit-soft: #fef2f2;
+      --deficit-border: #fecaca;
+
+      --reserve: #0284c7;
+      --reserve-soft: #f0f9ff;
+      --reserve-border: #bae6fd;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+      --container: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+      overflow-x: clip;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    /* Block spacing */
+    .block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      min-width: 0;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .block-head-text {
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .block-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .block-subtitle {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+
+    /* Block 1: Hero */
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb 0%, #0284c7 60%, #059669 100%);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+
+    .hero-meta .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-copy {
+      flex: 1 1 480px;
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-verdict {
+      margin-top: 12px;
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 66ch;
+    }
+
+    .hero-verdict strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-card.is-danger {
+      background: var(--deficit-soft);
+      border-color: var(--deficit-border);
+    }
+
+    .kpi-card.is-accent {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .kpi-card.is-danger .kpi-label {
+      color: #991b1b;
+    }
+
+    .kpi-card.is-accent .kpi-label {
+      color: #1e40af;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .kpi-card.is-danger .kpi-value {
+      color: var(--deficit);
+    }
+
+    .kpi-card.is-accent .kpi-value {
+      color: var(--primary);
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+      max-width: 100%;
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Block 2: Flow dynamics */
+    .flow-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .subcard {
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .period-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-kpi-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .mini-kpi-val {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .mini-kpi-val.is-warm { color: var(--primary); }
+    .mini-kpi-val.is-hot { color: var(--accent-hot); }
+
+    .mini-kpi-delta {
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--balance);
+    }
+
+    .mini-kpi-delta.is-base {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .legend-items {
+      display: inline-flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .bar-group {
+      cursor: pointer;
+    }
+
+    .bar-group:focus-visible .bar-hit {
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+
+    .bar-bg {
+      transition: opacity 0.2s ease, fill 0.2s ease;
+    }
+
+    .bar-rect {
+      transition: opacity 0.2s ease;
+    }
+
+    .bar-group.is-inactive .bar-rect {
+      opacity: 0.36;
+    }
+
+    .bar-group:hover .bar-rect {
+      opacity: 0.88;
+    }
+
+    .bar-group.is-active .bar-rect {
+      opacity: 1;
+    }
+
+    .peak-box {
+      background: var(--accent-hot-soft);
+      border: 1px solid var(--accent-hot-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .box-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-hot {
+      background: #ffedd5;
+      color: #c2410c;
+      border: 1px solid var(--accent-hot-border);
+    }
+
+    .badge-balance {
+      background: var(--balance-soft);
+      color: #047857;
+      border: 1px solid var(--balance-border);
+    }
+
+    .badge-deficit {
+      background: var(--deficit-soft);
+      color: var(--deficit);
+      border: 1px solid var(--deficit-border);
+    }
+
+    .badge-reserve {
+      background: var(--reserve-soft);
+      color: #0369a1;
+      border: 1px solid var(--reserve-border);
+    }
+
+    .peak-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .peak-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--accent-hot-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .peak-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: #c2410c;
+      line-height: 1.15;
+    }
+
+    .peak-desc {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    /* 24h timeline */
+    .timeline-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 10px 0 8px;
+      display: flex;
+    }
+
+    .tl-seg-day {
+      width: 77.0833%; /* 00:00 -> 18:30 (18.5h / 24h) */
+      height: 100%;
+      background: #e2e8f0;
+    }
+
+    .tl-seg-peak {
+      width: 16.6667%; /* 18:30 -> 22:30 (4h / 24h) */
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tl-seg-night {
+      width: 6.25%; /* 22:30 -> 24:00 (1.5h / 24h) */
+      height: 100%;
+      background: #e2e8f0;
+    }
+
+    .timeline-ticks {
+      position: relative;
+      height: 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .timeline-ticks span {
+      position: absolute;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    .timeline-ticks .t-0 { left: 0; }
+    .timeline-ticks .t-12 { left: 50%; transform: translateX(-50%); }
+    .timeline-ticks .t-1830 { left: 77.0833%; transform: translateX(-50%); color: var(--primary); font-weight: 700; }
+    .timeline-ticks .t-24 { right: 0; }
+
+    .timeline-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+
+    .split-prime strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .split-rest {
+      color: var(--text-muted);
+    }
+
+    /* Block 3: Outsource vs Speed */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .compare-panel {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .compare-panel.is-ops {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .compare-panel.is-sla {
+      background: var(--deficit-soft);
+      border: 1px solid var(--deficit-border);
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ops-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .ops-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .ops-label {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .sla-hero {
+      background: var(--surface);
+      border: 1px solid var(--deficit-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .sla-hero-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--deficit);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .sla-hero-label {
+      font-size: 12.5px;
+      color: #991b1b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .sla-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sla-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .sla-row-name {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .sla-row-val {
+      font-weight: 800;
+      color: var(--deficit);
+      white-space: nowrap;
+    }
+
+    .sla-row-val.is-warn {
+      color: #b45309;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--deficit-border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+    }
+
+    .bar-fill.is-red { background: var(--deficit); }
+    .bar-fill.is-amber { background: #d97706; }
+
+    .callout-strip {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--deficit);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .callout-strip strong {
+      color: var(--text);
+    }
+
+    /* Block 4: Sales Funnel */
+    .funnel-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .funnel-stages {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .stage-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .stage-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stage-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .stage-num span {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .stage-num.is-hot {
+      color: var(--accent-hot);
+    }
+
+    .stage-track {
+      height: 36px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .stage-fill {
+      height: 100%;
+      border-radius: 9px 0 0 9px;
+      background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 10px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stage-fill.is-narrow {
+      padding: 0;
+    }
+
+    .stage-fill.is-hot {
+      background: linear-gradient(90deg, #c2410c 0%, #9a3412 100%);
+    }
+
+    .stage-out-label {
+      margin-left: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .stage-out-label.is-hot {
+      color: #9a3412;
+    }
+
+    .funnel-insight {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .funnel-insight.is-hot {
+      background: var(--accent-hot-soft);
+      border-color: var(--accent-hot-border);
+    }
+
+    .insight-mult {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+    }
+
+    .funnel-insight.is-hot .insight-mult {
+      color: var(--accent-hot);
+    }
+
+    .insight-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .insight-text strong {
+      color: var(--text);
+    }
+
+    .compare-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Block 5: Calculator */
+    .assumptions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .assumption-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .assumption-pill strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .calc-panel {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .calc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .calc-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--text-muted);
+      color: var(--text);
+    }
+
+    .preset-btn[aria-pressed="true"].is-deficit {
+      background: var(--deficit-soft);
+      border-color: var(--deficit);
+      color: var(--deficit);
+    }
+
+    .preset-btn[aria-pressed="true"].is-balance {
+      background: var(--balance-soft);
+      border-color: var(--balance);
+      color: var(--balance);
+    }
+
+    .preset-btn[aria-pressed="true"].is-reserve {
+      background: var(--reserve-soft);
+      border-color: var(--reserve);
+      color: var(--reserve);
+    }
+
+    .slider-wrap {
+      padding: 2px 0 4px;
+    }
+
+    input[type="range"].shift-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+      --track-bg: linear-gradient(90deg, #059669 0%, #059669 37.5%, #cbd5e1 37.5%, #cbd5e1 100%);
+    }
+
+    input[type="range"].shift-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--track-bg);
+    }
+
+    input[type="range"].shift-slider::-moz-range-track {
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--track-bg);
+    }
+
+    input[type="range"].shift-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      margin-top: -9px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].shift-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    input[type="range"].shift-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding: 0 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .slider-ticks span.is-current {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .calc-readout {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .readout-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .readout-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .readout-val {
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .readout-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .status-box {
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      min-width: 0;
+    }
+
+    .status-box.is-deficit {
+      background: var(--deficit-soft);
+      border-color: var(--deficit-border);
+    }
+
+    .status-box.is-balance {
+      background: var(--balance-soft);
+      border-color: var(--balance-border);
+    }
+
+    .status-box.is-reserve {
+      background: var(--reserve-soft);
+      border-color: var(--reserve-border);
+    }
+
+    .status-comment {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    /* Capacity gauge */
+    .capacity-wrap {
+      margin-top: 16px;
+    }
+
+    .capacity-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .capacity-track {
+      position: relative;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .capacity-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .capacity-fill.is-deficit { background: var(--deficit); }
+    .capacity-fill.is-balance { background: var(--balance); }
+    .capacity-fill.is-reserve { background: var(--reserve); }
+
+    .capacity-marker {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: 55.5556%; /* 100% load / 180% scale */
+      width: 2px;
+      background: var(--text);
+    }
+
+    .capacity-scale {
+      position: relative;
+      height: 16px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .capacity-scale .mark-zero { position: absolute; left: 0; }
+    .capacity-scale .mark-norm { position: absolute; left: 55.5556%; transform: translateX(-50%); color: var(--text); font-weight: 700; white-space: nowrap; }
+    .capacity-scale .mark-max { position: absolute; right: 0; }
+
+    /* Summary staffing cards */
+    .staff-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .staff-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--surface);
+      min-width: 0;
+    }
+
+    .staff-card.is-core {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .staff-card.is-final {
+      background: var(--balance-soft);
+      border-color: var(--balance-border);
+    }
+
+    .staff-num {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .staff-card.is-core .staff-num { color: var(--primary); }
+    .staff-card.is-final .staff-num { color: var(--balance); }
+
+    .staff-title {
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .staff-formula {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Block 6: Decision */
+    .decision-section {
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .decision-section.is-highlighted {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18), var(--shadow-md);
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .decision-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: #fcfdff;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .decision-card.is-answer {
+      background: var(--balance-soft);
+      border-color: var(--balance-border);
+    }
+
+    .decision-q {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .decision-card.is-answer .decision-q {
+      color: #047857;
+    }
+
+    .decision-h {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .decision-p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .decision-p strong {
+      color: var(--text);
+    }
+
+    .plan-list {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .plan-list li + li {
+      margin-top: 6px;
+    }
+
+    .plan-list strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 8px 12px 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .modal-point {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .modal-point strong {
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-layout,
+      .compare-grid,
+      .funnel-body {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-readout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .decision-grid,
+      .staff-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-wrap {
+        padding: 12px 12px 40px;
+      }
+
+      .hero,
+      .block {
+        padding: 18px 14px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+
+      .subcard,
+      .compare-panel,
+      .calc-panel {
+        padding: 14px 12px;
+      }
+
+      .block-title {
+        font-size: 19px;
+      }
+
+      .hero-verdict {
+        font-size: 14.5px;
+      }
+
+      .hero-main .btn-primary {
+        width: 100%;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .kpi-card {
+        padding: 12px;
+      }
+
+      .kpi-value {
+        font-size: 21px;
+      }
+
+      .segmented {
+        width: 100%;
+        display: flex;
+      }
+
+      .seg-btn {
+        flex: 1 1 0;
+        padding: 6px 8px;
+        font-size: 12.5px;
+        min-height: 44px;
+        white-space: normal;
+        line-height: 1.15;
+        text-align: center;
+      }
+
+      .period-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .period-stats .mini-kpi:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .calc-readout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .calc-readout .readout-card:nth-child(3),
+      .calc-readout .status-box {
+        grid-column: 1 / -1;
+      }
+
+      .ops-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .ops-val {
+        font-size: 19px;
+      }
+
+      .peak-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .tl-seg-peak {
+        font-size: 10.5px;
+      }
+
+      .preset-row {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .preset-btn {
+        flex: 1 1 0;
+        min-height: 44px;
+        padding: 6px 4px;
+        font-size: 11px;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      .modal-dialog {
+        padding: 18px 16px;
+      }
+
+      .modal-actions {
+        flex-direction: column-reverse;
+      }
+
+      .modal-actions button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .kpi-value {
+        font-size: 19px;
+      }
+
+      .readout-val {
+        font-size: 20px;
+      }
+
+      .sla-hero-val {
+        font-size: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrap">
+
+    <!-- БЛОК 1. Hero / Executive Summary -->
+    <header class="hero" aria-label="Резюме решения">
+      <div class="hero-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 12V7M8 12V3.5M13 12V8.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>NovaSkill · Executive Report</span>
+        </div>
+        <div class="hero-meta">
+          <span>Июнь–август 2026</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>7 дней в неделю</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>CRM, телефония, платформа курса</span>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-copy">
+          <h1 class="hero-title">Переход на собственный отдел продаж NovaSkill: расчёт и&nbsp;рекомендация</h1>
+          <p class="hero-verdict">
+            <strong>Вердикт: переходить поэтапно за 1–2&nbsp;месяца.</strong>
+            Ядро&nbsp;— <strong>10 менеджеров (5/2, 7 в&nbsp;смене)</strong>, с&nbsp;резервом на&nbsp;отпуска, болезни и&nbsp;пики запусков&nbsp;— <strong>12&nbsp;человек</strong>.
+          </p>
+        </div>
+        <button type="button" class="btn-primary" id="open-recommendation-btn" aria-haspopup="dialog" aria-controls="recommendation-modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 12l2 2 4-4" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          Показать рекомендацию
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Поток в августе / день</span>
+          <span class="kpi-value tabular">176 / 18</span>
+          <span class="kpi-note">тёплых (+91%) и горячих (+100%) с июня</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Вечерний прайм-тайм</span>
+          <span class="kpi-value tabular">64%</span>
+          <span class="kpi-note">приходят с 18:30 до 22:30 (7 дн/нед)</span>
+        </div>
+        <div class="kpi-card is-danger">
+          <span class="kpi-label">Медиана первого касания</span>
+          <span class="kpi-value tabular">8 ч 40 мин</span>
+          <span class="kpi-note">лишь 6% ответов за 15 мин, 65% — сначала бот</span>
+        </div>
+        <div class="kpi-card is-accent">
+          <span class="kpi-label">Расчётный штат</span>
+          <span class="kpi-value tabular">7 в смене</span>
+          <span class="kpi-note">10 чел. база 5/2 · 12 чел. с резервом</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- БЛОК 2. Динамика потока и профиль нагрузки -->
+    <section class="block" aria-labelledby="block-flow-title">
+      <div class="block-head">
+        <div class="block-head-text">
+          <span class="step-label">Блок 2 · Спрос и пики</span>
+          <h2 class="block-title" id="block-flow-title">Динамика потока и профиль нагрузки</h2>
+          <p class="block-subtitle">За лето поток почти удвоился. Переключите месяц или нажмите на столбец графика, чтобы увидеть срез.</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Выбор периода">
+          <button type="button" class="seg-btn" data-period="june" aria-pressed="false">Июнь</button>
+          <button type="button" class="seg-btn" data-period="july" aria-pressed="false">Июль</button>
+          <button type="button" class="seg-btn" data-period="august" aria-pressed="true">Август</button>
+        </div>
+      </div>
+
+      <div class="flow-layout">
+        <div class="subcard">
+          <div class="period-stats" aria-live="polite">
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">Тёплых контактов / день</div>
+              <div class="mini-kpi-val is-warm tabular" id="period-warm">176</div>
+              <div class="mini-kpi-delta" id="period-warm-delta">+91% к июню</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">Горячих заявок / день</div>
+              <div class="mini-kpi-val is-hot tabular" id="period-hot">18</div>
+              <div class="mini-kpi-delta" id="period-hot-delta">+100% к июню</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">Тёплых на 1 горячую</div>
+              <div class="mini-kpi-val tabular" id="period-ratio">9,8 : 1</div>
+              <div class="mini-kpi-delta is-base" id="period-name-note">Август 2026</div>
+            </div>
+          </div>
+
+          <div class="chart-legend">
+            <div class="legend-items">
+              <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Тёплые контакты</span>
+              <span class="legend-item"><span class="swatch" style="background:#ea580c"></span>Горячие заявки</span>
+            </div>
+            <span>Клик по столбцу меняет месяц</span>
+          </div>
+
+          <svg class="chart-svg" viewBox="0 0 420 226" role="group" aria-label="Интерактивная столбчатая диаграмма динамики тёплых контактов и горячих заявок за июнь, июль и август 2026 года">
+            <!-- Grid lines: y=190 (0), y=150 (50), y=110 (100), y=70 (150), y=30 (200); scale = 0.8 px/unit -->
+            <line x1="40" y1="30" x2="408" y2="30" stroke="#e2e8f0" stroke-dasharray="4 4" />
+            <line x1="40" y1="70" x2="408" y2="70" stroke="#e2e8f0" stroke-dasharray="4 4" />
+            <line x1="40" y1="110" x2="408" y2="110" stroke="#e2e8f0" stroke-dasharray="4 4" />
+            <line x1="40" y1="150" x2="408" y2="150" stroke="#e2e8f0" stroke-dasharray="4 4" />
+            <line x1="40" y1="190" x2="408" y2="190" stroke="#cbd5e1" stroke-width="1.2" />
+
+            <!-- Y-axis ticks -->
+            <text x="33" y="34" text-anchor="end" font-size="12" fill="#64748b">200</text>
+            <text x="33" y="74" text-anchor="end" font-size="12" fill="#64748b">150</text>
+            <text x="33" y="114" text-anchor="end" font-size="12" fill="#64748b">100</text>
+            <text x="33" y="154" text-anchor="end" font-size="12" fill="#64748b">50</text>
+            <text x="33" y="194" text-anchor="end" font-size="12" fill="#64748b">0</text>
+
+            <!-- June: warm 92 (h=73.6, y=116.4), hot 9 (h=7.2, y=182.8) -->
+            <g class="bar-group is-inactive" data-chart-period="june" role="button" tabindex="0" aria-pressed="false" aria-label="Показать данные за июнь: 92 тёплых, 9 горячих">
+              <rect class="bar-hit" x="52" y="14" width="102" height="204" rx="10" fill="transparent" />
+              <rect class="bar-rect" x="65" y="116.4" width="34" height="73.6" rx="5" fill="#2563eb" />
+              <text class="bar-num" x="82" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">92</text>
+              <rect class="bar-rect" x="107" y="182.8" width="30" height="7.2" rx="3" fill="#ea580c" />
+              <text class="bar-num" x="122" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">9</text>
+              <text class="bar-month" x="103" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Июнь</text>
+            </g>
+
+            <!-- July: warm 127 (h=101.6, y=88.4), hot 14 (h=11.2, y=178.8) -->
+            <g class="bar-group is-inactive" data-chart-period="july" role="button" tabindex="0" aria-pressed="false" aria-label="Показать данные за июль: 127 тёплых, 14 горячих">
+              <rect class="bar-hit" x="173" y="14" width="102" height="204" rx="10" fill="transparent" />
+              <rect class="bar-rect" x="186" y="88.4" width="34" height="101.6" rx="5" fill="#2563eb" />
+              <text class="bar-num" x="203" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">127</text>
+              <rect class="bar-rect" x="228" y="178.8" width="30" height="11.2" rx="3" fill="#ea580c" />
+              <text class="bar-num" x="243" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">14</text>
+              <text class="bar-month" x="224" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Июль</text>
+            </g>
+
+            <!-- August: warm 176 (h=140.8, y=49.2), hot 18 (h=14.4, y=175.6) -->
+            <g class="bar-group is-active" data-chart-period="august" role="button" tabindex="0" aria-pressed="true" aria-label="Показать данные за август: 176 тёплых, 18 горячих">
+              <rect class="bar-hit" x="294" y="14" width="102" height="204" rx="10" fill="#eff6ff" />
+              <rect class="bar-rect" x="307" y="49.2" width="34" height="140.8" rx="5" fill="#2563eb" />
+              <text class="bar-num" x="324" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#1e40af">176</text>
+              <rect class="bar-rect" x="349" y="175.6" width="30" height="14.4" rx="3" fill="#ea580c" />
+              <text class="bar-num" x="364" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">18</text>
+              <text class="bar-month" x="345" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Август</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="peak-box">
+            <div class="box-title">
+              <span>Пики живого запуска</span>
+              <span class="badge badge-hot">2 дня пиковой нагрузки</span>
+            </div>
+            <div class="peak-grid">
+              <div class="peak-item">
+                <div class="peak-num tabular">420</div>
+                <div class="peak-desc">новых контактов в день (среднее)</div>
+              </div>
+              <div class="peak-item">
+                <div class="peak-num tabular">690</div>
+                <div class="peak-desc">максимальный пик контактов за день</div>
+              </div>
+              <div class="peak-item">
+                <div class="peak-num tabular">86</div>
+                <div class="peak-desc">пик горячих заявок за день</div>
+              </div>
+              <div class="peak-item">
+                <div class="peak-num tabular">2 дня</div>
+                <div class="peak-desc">обычная длительность пика</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-box">
+            <div class="box-title">
+              <span>Суточный профиль потока</span>
+              <span class="badge badge-primary">7 дней в неделю</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-secondary);">Основная волна обращений приходится на 4-часовое вечернее окно после вебинаров и работы.</p>
+            <div class="timeline-track" role="img" aria-label="24-часовая шкала: 64% обращений приходят в вечернее окно с 18:30 до 22:30, 36% — в остальное время суток">
+              <div class="tl-seg-day"></div>
+              <div class="tl-seg-peak">64%</div>
+              <div class="tl-seg-night"></div>
+            </div>
+            <div class="timeline-ticks tabular">
+              <span class="t-0">00:00</span>
+              <span class="t-12">12:00</span>
+              <span class="t-1830">18:30</span>
+              <span class="t-24">24:00</span>
+            </div>
+            <div class="timeline-split">
+              <span class="split-prime"><strong>64%</strong> — с 18:30 до 22:30</span>
+              <span class="split-rest">36% — остальное время</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 3. Почему аутсорсинг тормозит продажи -->
+    <section class="block" aria-labelledby="block-outsource-title">
+      <div class="block-head">
+        <div class="block-head-text">
+          <span class="step-label">Блок 3 · Диагноз аутсорсинга</span>
+          <h2 class="block-title" id="block-outsource-title">Почему аутсорсинг тормозит продажи</h2>
+          <p class="block-subtitle">Подрядчик демонстрирует высокую операционную активность, но проваливает скорость первого касания.</p>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-panel is-ops">
+          <div class="panel-title">
+            <span>Загрузка команды подрядчика</span>
+            <span class="badge badge-primary">Усилия есть</span>
+          </div>
+          <p class="panel-sub">Фактические показатели текущей аутсорсинговой команды за период.</p>
+          <div class="ops-grid">
+            <div class="ops-item">
+              <div class="ops-val tabular">12</div>
+              <div class="ops-label">менеджеров в штате подрядчика</div>
+            </div>
+            <div class="ops-item">
+              <div class="ops-val tabular">9,2</div>
+              <div class="ops-label">менеджеров в смене в среднем</div>
+            </div>
+            <div class="ops-item">
+              <div class="ops-val tabular">6,2 ч</div>
+              <div class="ops-label">зафиксированная активность / день</div>
+            </div>
+            <div class="ops-item">
+              <div class="ops-val tabular">128 мин</div>
+              <div class="ops-label">телефон полностью (вкл. гудки)</div>
+            </div>
+            <div class="ops-item">
+              <div class="ops-val tabular">96</div>
+              <div class="ops-label">попыток звонка / менеджер / день</div>
+            </div>
+            <div class="ops-item">
+              <div class="ops-val tabular">118</div>
+              <div class="ops-label">сообщений / менеджер / день</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-panel is-sla">
+          <div class="panel-title">
+            <span>Скорость обработки (SLA)</span>
+            <span class="badge badge-deficit">Ключевая боль</span>
+          </div>
+          <p class="panel-sub">При медиане 8 ч 40 мин вечерний клиент получает ответ только утром.</p>
+
+          <div class="sla-hero">
+            <div>
+              <div class="sla-hero-val tabular">8 ч 40 мин</div>
+              <div class="sla-hero-label">медиана первого касания</div>
+            </div>
+            <span class="badge badge-deficit">критичное отставание</span>
+          </div>
+
+          <div class="sla-list">
+            <div>
+              <div class="sla-row-head">
+                <span class="sla-row-name">Ответ клиенту за 15 минут</span>
+                <span class="sla-row-val tabular">6%</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill is-red" style="width: 6%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sla-row-head">
+                <span class="sla-row-name">Ответ за 3 рабочих часа</span>
+                <span class="sla-row-val is-warn tabular">34%</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill is-amber" style="width: 34%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sla-row-head">
+                <span class="sla-row-name">Первичная реакция только ботом</span>
+                <span class="sla-row-val tabular">65%</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill is-red" style="width: 65%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-strip">
+        <strong>Главный дисбаланс:</strong> при <strong>12&nbsp;сотрудниках</strong> в&nbsp;штате подрядчика на&nbsp;<strong>65%</strong> входящих сообщений сначала отвечает только автоматика, человек подключается позже или не&nbsp;подключается вообще. Проблема не&nbsp;в&nbsp;численности команды, а&nbsp;в&nbsp;отсутствии фокуса на&nbsp;вечерний прайм-тайм 18:30–22:30.
+      </div>
+    </section>
+
+    <!-- БЛОК 4. Воронка продаж -->
+    <section class="block" aria-labelledby="block-funnel-title">
+      <div class="block-head">
+        <div class="block-head-text">
+          <span class="step-label">Блок 4 · Цена задержки</span>
+          <h2 class="block-title" id="block-funnel-title">Воронка продаж (на 100 обращений)</h2>
+          <p class="block-subtitle">Сравните, сколько клиентов доходят до полной оплаты за 14 дней из тёплых контактов и горячих заявок.</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Тип обращений в воронке">
+          <button type="button" class="seg-btn" data-funnel="warm" aria-pressed="true">Тёплые контакты</button>
+          <button type="button" class="seg-btn" data-funnel="hot" aria-pressed="false">Горячие заявки</button>
+        </div>
+      </div>
+
+      <div class="funnel-body">
+        <div class="funnel-stages" aria-live="polite">
+          <div class="stage-row">
+            <div class="stage-meta">
+              <span class="stage-name">1. Начали диалог</span>
+              <span class="stage-num tabular" id="funnel-val-0">64 <span>из 100</span></span>
+            </div>
+            <div class="stage-track">
+              <div class="stage-fill tabular" id="funnel-bar-0" style="width: 64%">64%</div>
+              <span class="stage-out-label tabular" id="funnel-out-0" hidden>64%</span>
+            </div>
+          </div>
+
+          <div class="stage-row">
+            <div class="stage-meta">
+              <span class="stage-name">2. Оформили заказ или внесли деньги</span>
+              <span class="stage-num tabular" id="funnel-val-1">18 <span>из 100</span></span>
+            </div>
+            <div class="stage-track">
+              <div class="stage-fill tabular" id="funnel-bar-1" style="width: 18%">18%</div>
+              <span class="stage-out-label tabular" id="funnel-out-1" hidden>18%</span>
+            </div>
+          </div>
+
+          <div class="stage-row">
+            <div class="stage-meta">
+              <span class="stage-name">3. Полностью оплатили за 14 дней</span>
+              <span class="stage-num tabular" id="funnel-val-2">7 <span>из 100</span></span>
+            </div>
+            <div class="stage-track">
+              <div class="stage-fill is-narrow tabular" id="funnel-bar-2" style="width: 7%"></div>
+              <span class="stage-out-label tabular" id="funnel-out-2">7%</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="funnel-insight" id="funnel-insight" aria-live="polite">
+          <div>
+            <div class="badge badge-primary" id="funnel-badge" style="margin-bottom:10px;">Тёплые контакты</div>
+            <div class="insight-mult tabular" id="funnel-mult">7 из 100</div>
+            <p class="insight-text" id="funnel-text" style="margin-top:8px;">
+              Из 100 тёплых контактов <strong>7 полностью оплачивают за 14&nbsp;дней</strong>. Переключите на «Горячие заявки», чтобы увидеть цену потери скорости: горячие конвертируются в оплату <strong>в&nbsp;6&nbsp;раз лучше</strong> (43% против 7%).
+            </p>
+          </div>
+          <div class="compare-chips tabular">
+            <span class="chip">Тёплые: 64 → 18 → 7</span>
+            <span class="chip">Горячие: 82 → 61 → 43</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- БЛОК 5. Интерактивный калькулятор штата и смены -->
+    <section class="block" aria-labelledby="block-calc-title">
+      <div class="block-head">
+        <div class="block-head-text">
+          <span class="step-label">Блок 5 · Расчёт команды</span>
+          <h2 class="block-title" id="block-calc-title">Интерактивный калькулятор штата и смены</h2>
+          <p class="block-subtitle">Подвигайте ползунок или выберите сценарий, чтобы оценить нагрузку на одного менеджера при текущем потоке.</p>
+        </div>
+      </div>
+
+      <div class="assumptions">
+        <span class="assumption-pill">Поток: <strong class="tabular">48 ч / день</strong> полезной работы</span>
+        <span class="assumption-pill">Норма штатного: <strong class="tabular">7 ч / смену</strong></span>
+        <span class="assumption-pill">Режим: <strong class="tabular">7 дней в неделю</strong></span>
+      </div>
+
+      <div class="calc-panel">
+        <div class="calc-top">
+          <label for="shift-slider" class="calc-label">Менеджеров в смене (ежедневно): <span id="slider-inline-val" class="tabular" style="color:var(--primary)">7</span></label>
+          <div class="preset-row" role="group" aria-label="Быстрые сценарии">
+            <button type="button" class="preset-btn is-deficit" data-preset="6" aria-pressed="false">6 — Дефицит</button>
+            <button type="button" class="preset-btn is-balance" data-preset="7" aria-pressed="true">7 — Баланс</button>
+            <button type="button" class="preset-btn is-reserve" data-preset="9" aria-pressed="false">9 — Резерв</button>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <input type="range" id="shift-slider" class="shift-slider" min="4" max="12" step="1" value="7" aria-valuemin="4" aria-valuemax="12" aria-valuenow="7" aria-label="Количество менеджеров в смене от 4 до 12" />
+          <div class="slider-ticks tabular" id="slider-ticks" aria-hidden="true">
+            <span data-tick="4">4</span>
+            <span data-tick="5">5</span>
+            <span data-tick="6">6</span>
+            <span data-tick="7" class="is-current">7</span>
+            <span data-tick="8">8</span>
+            <span data-tick="9">9</span>
+            <span data-tick="10">10</span>
+            <span data-tick="11">11</span>
+            <span data-tick="12">12</span>
+          </div>
+        </div>
+
+        <div class="calc-readout" aria-live="polite">
+          <div class="readout-card">
+            <div class="readout-label">В смене ежедневно</div>
+            <div class="readout-val tabular" id="calc-managers">7</div>
+            <div class="readout-sub">менеджеров</div>
+          </div>
+          <div class="readout-card">
+            <div class="readout-label">Нагрузка на 1 менеджера</div>
+            <div class="readout-val tabular" id="calc-load">6,9 ч</div>
+            <div class="readout-sub">из нормы 7,0 ч / день</div>
+          </div>
+          <div class="readout-card">
+            <div class="readout-label">Загрузка от нормы (7 ч)</div>
+            <div class="readout-val tabular" id="calc-util">98%</div>
+            <div class="readout-sub">48 ÷ (M × 7)</div>
+          </div>
+          <div class="status-box is-balance" id="calc-status-box">
+            <div><span class="badge badge-balance" id="calc-status-badge">Баланс</span></div>
+            <div class="status-comment" id="calc-status-comment">Оптимальная загрузка под текущий поток 48 ч/день без перегруза и лишнего простоя.</div>
+          </div>
+        </div>
+
+        <div class="capacity-wrap" aria-hidden="true">
+          <div class="capacity-head">
+            <span>Шкала загрузки смены относительно нормы 7 ч</span>
+            <span class="tabular" id="calc-bar-caption">98% от нормы</span>
+          </div>
+          <div class="capacity-track">
+            <div class="capacity-fill is-balance" id="calc-capacity-fill" style="width: 54.4%"></div>
+            <div class="capacity-marker"></div>
+          </div>
+          <div class="capacity-scale tabular">
+            <span class="mark-zero">0%</span>
+            <span class="mark-norm">100% норма (7 ч)</span>
+            <span class="mark-max">180%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="staff-summary">
+        <div class="staff-card">
+          <div class="staff-num tabular">7 чел.</div>
+          <div class="staff-title">В смене ежедневно</div>
+          <div class="staff-formula tabular">48 ÷ 7 ≈ 6,86 → округляем до 7 менеджеров в смене без выходных</div>
+        </div>
+        <div class="staff-card is-core">
+          <div class="staff-num tabular">10 чел.</div>
+          <div class="staff-title">Базовый штат (график 5/2)</div>
+          <div class="staff-formula tabular">6,86 × 7 ÷ 5 = 9,6 → 10 чел.<br />При 6/1: 8 чел. (при смене 7 — 9 чел.)</div>
+        </div>
+        <div class="staff-card is-final">
+          <div class="staff-num tabular">12 чел.</div>
+          <div class="staff-title">С резервом (+20% к 5/2)</div>
+          <div class="staff-formula tabular">10 × 1,2 = 12 чел. на отпуска, болезни и пики запусков (как у подрядчика, но с вечерним фокусом)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 6. Управленческий вывод и план перехода -->
+    <section class="block decision-section" id="decision-section" tabindex="-1" aria-labelledby="block-decision-title">
+      <div class="block-head">
+        <div class="block-head-text">
+          <span class="step-label">Блок 6 · Решение</span>
+          <h2 class="block-title" id="block-decision-title">Управленческий вывод и план перехода</h2>
+          <p class="block-subtitle">Краткий ответ на 3 вопроса коммерческого директора NovaSkill.</p>
+        </div>
+        <span class="badge badge-balance">Рекомендация: переходить</span>
+      </div>
+
+      <div class="decision-grid">
+        <div class="decision-card is-answer">
+          <span class="decision-q">1. Переходить ли?</span>
+          <h3 class="decision-h">Да — поэтапно, за 1–2 месяца</h3>
+          <p class="decision-p">
+            Гибридный переход снижает риск просадки во время ближайших живых запусков и позволяет безболезненно выстроить собственные вечерние смены.
+          </p>
+        </div>
+
+        <div class="decision-card">
+          <span class="decision-q">2. Почему?</span>
+          <h3 class="decision-h">Теряем выручку на скорости вечера</h3>
+          <p class="decision-p">
+            Поток вырос на <strong>+91%</strong> (тёплые) и <strong>+100%</strong> (горячие). При <strong>64%</strong> вечерних лидов (18:30–22:30) подрядчик даёт медиану <strong>8 ч 40 мин</strong> (лишь 6% за 15 мин, 65% — сначала бот), а горячие заявки оплачивают <strong>в&nbsp;6&nbsp;раз чаще</strong> (43% против 7%).
+          </p>
+        </div>
+
+        <div class="decision-card">
+          <span class="decision-q">3. Каким способом?</span>
+          <h3 class="decision-h">Ядро 10 чел. → резерв до 12 чел.</h3>
+          <ol class="plan-list">
+            <li><strong>Набрать ядро из 10 менеджеров (5/2)</strong> со сдвигом смен под 18:30–22:30 — это даст <strong>7 человек в смене</strong> и закроет базовые 48 ч/день.</li>
+            <li><strong>Заложить резерв до 12 человек</strong> на отпуска, болезни и 2-дневные пики. На период адаптации оставлять аутсорсинг только на подхват пиков (420–690 лидов/день).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      NovaSkill · Интерактивный отчёт по условным данным CRM, телефонии и платформы курса (июнь–август 2026) · Без бэкенда и сборки
+    </footer>
+  </main>
+
+  <!-- Модальное окно рекомендации -->
+  <div class="modal-backdrop" id="recommendation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-balance">Итоговый вердикт</span>
+          <h2 class="modal-title" id="modal-title">Переходить на собственный отдел продаж поэтапно</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Закрыть окно">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-point">
+          <strong>Решение:</strong> да, переходить через гибридный сценарий за <strong>1–2 месяца</strong>, сохраняя подстраховку аутсорсинга на дни живых запусков.
+        </div>
+        <div class="modal-point">
+          <strong>Почему сейчас:</strong> поток вырос на <strong>+91%</strong> (тёплые) и <strong>+100%</strong> (горячие), <strong>64%</strong> обращений приходят с 18:30 до 22:30, а медиана ответа подрядчика — <strong>8 ч 40 мин</strong> (лишь 6% за 15 мин, 65% — сначала бот). Горячие заявки приносят полную оплату <strong>в 6 раз чаще</strong> (43% vs 7%).
+        </div>
+        <div class="modal-point">
+          <strong>Штат:</strong> набрать ядро <strong>10 менеджеров (5/2)</strong> под вечерний прайм-тайм (<strong>7 в смене</strong> закрывают 48 ч/день), затем расширить до <strong>12 человек</strong> с резервом +20% на отпуска, болезни и 2-дневные пики (420–690 контактов/день).
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="modal-dismiss-btn">Закрыть</button>
+        <button type="button" class="btn-primary" id="modal-jump-btn">К плану перехода</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Единый источник данных (строго по разделу 3 и 4 спецификации NovaSkill)
+      const DATA = {
+        periods: {
+          june: {
+            label: 'Июнь 2026',
+            warm: 92,
+            hot: 9,
+            ratio: '10,2 : 1',
+            deltaWarm: 'Базовый месяц',
+            deltaHot: 'Базовый месяц',
+            isBase: true
+          },
+          july: {
+            label: 'Июль 2026',
+            warm: 127,
+            hot: 14,
+            ratio: '9,1 : 1',
+            deltaWarm: '+38% к июню',
+            deltaHot: '+56% к июню',
+            isBase: false
+          },
+          august: {
+            label: 'Август 2026',
+            warm: 176,
+            hot: 18,
+            ratio: '9,8 : 1',
+            deltaWarm: '+91% к июню',
+            deltaHot: '+100% к июню',
+            isBase: false
+          }
+        },
+        funnel: {
+          warm: {
+            badge: 'Тёплые контакты',
+            badgeClass: 'badge badge-primary',
+            mult: '7 из 100',
+            values: [64, 18, 7],
+            isHot: false,
+            text: 'Из 100 тёплых контактов <strong>7 полностью оплачивают за 14&nbsp;дней</strong>. Переключите на «Горячие заявки», чтобы увидеть цену потери скорости: горячие конвертируются в оплату <strong>в&nbsp;6&nbsp;раз лучше</strong> (43% против 7%).'
+          },
+          hot: {
+            badge: 'Горячие заявки',
+            badgeClass: 'badge badge-hot',
+            mult: '×6 выше оплата',
+            values: [82, 61, 43],
+            isHot: true,
+            text: 'Из 100 горячих заявок <strong>43 полностью оплачивают за 14&nbsp;дней</strong> (против 7 у тёплых). Именно эти лиды сильнее всего сгорают при медиане ответа <strong>8&nbsp;ч&nbsp;40&nbsp;мин</strong> и 65% автоответов.'
+          }
+        },
+        model: {
+          hoursPerDay: 48,
+          normHoursPerShift: 7
+        }
+      };
+
+      const formatDecimal = (value) => value.toFixed(1).replace('.', ',');
+
+      // 1. Переключатель периода (Июнь / Июль / Август) + клик по столбцам графика
+      const periodTabs = document.querySelectorAll('[data-period]');
+      const chartGroups = document.querySelectorAll('[data-chart-period]');
+      const periodWarmEl = document.getElementById('period-warm');
+      const periodHotEl = document.getElementById('period-hot');
+      const periodRatioEl = document.getElementById('period-ratio');
+      const periodWarmDeltaEl = document.getElementById('period-warm-delta');
+      const periodHotDeltaEl = document.getElementById('period-hot-delta');
+      const periodNameNoteEl = document.getElementById('period-name-note');
+
+      function setPeriod(periodKey) {
+        const item = DATA.periods[periodKey];
+        if (!item) return;
+
+        periodWarmEl.textContent = String(item.warm);
+        periodHotEl.textContent = String(item.hot);
+        periodRatioEl.textContent = item.ratio;
+        periodWarmDeltaEl.textContent = item.deltaWarm;
+        periodHotDeltaEl.textContent = item.deltaHot;
+        periodWarmDeltaEl.classList.toggle('is-base', item.isBase);
+        periodHotDeltaEl.classList.toggle('is-base', item.isBase);
+        periodNameNoteEl.textContent = item.label;
+
+        periodTabs.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.period === periodKey));
+        });
+
+        chartGroups.forEach((group) => {
+          const active = group.dataset.chartPeriod === periodKey;
+          group.classList.toggle('is-active', active);
+          group.classList.toggle('is-inactive', !active);
+          group.setAttribute('aria-pressed', String(active));
+          const hit = group.querySelector('.bar-hit');
+          if (hit) hit.setAttribute('fill', active ? '#eff6ff' : 'transparent');
+          group.querySelectorAll('.bar-num').forEach((n) => {
+            n.setAttribute('font-weight', active ? '800' : '700');
+          });
+          const label = group.querySelector('.bar-month');
+          if (label) {
+            label.setAttribute('font-weight', active ? '700' : '600');
+            label.setAttribute('fill', active ? '#0f172a' : '#475569');
+          }
+        });
+      }
+
+      periodTabs.forEach((btn) => {
+        btn.addEventListener('click', () => setPeriod(btn.dataset.period));
+      });
+
+      chartGroups.forEach((group) => {
+        group.addEventListener('click', () => setPeriod(group.dataset.chartPeriod));
+        group.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setPeriod(group.dataset.chartPeriod);
+          }
+        });
+      });
+
+      // 2. Переключатель воронки (Тёплые контакты / Горячие заявки)
+      const funnelTabs = document.querySelectorAll('[data-funnel]');
+      const funnelInsight = document.getElementById('funnel-insight');
+      const funnelBadge = document.getElementById('funnel-badge');
+      const funnelMult = document.getElementById('funnel-mult');
+      const funnelText = document.getElementById('funnel-text');
+
+      function setFunnel(key) {
+        const item = DATA.funnel[key];
+        if (!item) return;
+
+        item.values.forEach((val, idx) => {
+          const numEl = document.getElementById(`funnel-val-${idx}`);
+          const barEl = document.getElementById(`funnel-bar-${idx}`);
+          const outEl = document.getElementById(`funnel-out-${idx}`);
+          const isNarrow = val < 18;
+          numEl.innerHTML = `${val} <span>из 100</span>`;
+          numEl.classList.toggle('is-hot', item.isHot);
+          barEl.style.width = `${val}%`;
+          barEl.classList.toggle('is-hot', item.isHot);
+          barEl.classList.toggle('is-narrow', isNarrow);
+          barEl.textContent = isNarrow ? '' : `${val}%`;
+          outEl.textContent = `${val}%`;
+          outEl.classList.toggle('is-hot', item.isHot);
+          outEl.hidden = !isNarrow;
+        });
+
+        funnelInsight.classList.toggle('is-hot', item.isHot);
+        funnelBadge.className = item.badgeClass;
+        funnelBadge.textContent = item.badge;
+        funnelMult.textContent = item.mult;
+        funnelText.innerHTML = item.text;
+
+        funnelTabs.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.funnel === key));
+        });
+      }
+
+      funnelTabs.forEach((btn) => {
+        btn.addEventListener('click', () => setFunnel(btn.dataset.funnel));
+      });
+
+      // 3. Интерактивный калькулятор штата и смены (M = 4..12)
+      const slider = document.getElementById('shift-slider');
+      const sliderInlineVal = document.getElementById('slider-inline-val');
+      const presetBtns = document.querySelectorAll('[data-preset]');
+      const tickEls = document.querySelectorAll('[data-tick]');
+      const calcManagersEl = document.getElementById('calc-managers');
+      const calcLoadEl = document.getElementById('calc-load');
+      const calcUtilEl = document.getElementById('calc-util');
+      const calcStatusBox = document.getElementById('calc-status-box');
+      const calcStatusBadge = document.getElementById('calc-status-badge');
+      const calcStatusComment = document.getElementById('calc-status-comment');
+      const calcCapacityFill = document.getElementById('calc-capacity-fill');
+      const calcBarCaption = document.getElementById('calc-bar-caption');
+
+      function getShiftStatus(m) {
+        if (m <= 6) {
+          return {
+            key: 'deficit',
+            label: 'Дефицит',
+            badgeClass: 'badge badge-deficit',
+            comment: 'Перегруз (≥ 8,0 ч/смену): растёт очередь, падает скорость ответа и теряются вечерние лиды.'
+          };
+        }
+        if (m <= 8) {
+          return {
+            key: 'balance',
+            label: 'Баланс',
+            badgeClass: 'badge badge-balance',
+            comment: 'Оптимальная загрузка (6,0–6,9 ч/смену) под текущий поток 48 ч/день без перегруза и лишнего простоя.'
+          };
+        }
+        return {
+          key: 'reserve',
+          label: 'Резерв',
+          badgeClass: 'badge badge-reserve',
+          comment: 'Есть запас к базовой нагрузке (≤ 5,3 ч/смену) для сглаживания 2-дневных пиков запусков, но в обычные дни возникает простой.'
+        };
+      }
+
+      function updateCalculator(rawValue) {
+        const m = Math.max(4, Math.min(12, Math.round(Number(rawValue) || 7)));
+        const load = DATA.model.hoursPerDay / m;
+        const utilExact = (DATA.model.hoursPerDay / (m * DATA.model.normHoursPerShift)) * 100;
+        const util = Math.round(utilExact);
+        const status = getShiftStatus(m);
+
+        slider.value = String(m);
+        slider.setAttribute('aria-valuenow', String(m));
+        sliderInlineVal.textContent = String(m);
+        calcManagersEl.textContent = String(m);
+        calcLoadEl.textContent = `${formatDecimal(load)} ч`;
+        calcUtilEl.textContent = `${util}%`;
+
+        calcStatusBox.className = `status-box is-${status.key}`;
+        calcStatusBadge.className = status.badgeClass;
+        calcStatusBadge.textContent = status.label;
+        calcStatusComment.textContent = status.comment;
+
+        // Визуальная шкала 0..180%
+        const fillPct = Math.min(100, (utilExact / 180) * 100);
+        calcCapacityFill.className = `capacity-fill is-${status.key}`;
+        calcCapacityFill.style.width = `${fillPct.toFixed(1)}%`;
+        calcBarCaption.textContent = `${util}% от нормы`;
+
+        // Подсветка трека слайдера
+        const trackPct = ((m - 4) / (12 - 4)) * 100;
+        const accent = status.key === 'deficit' ? '#dc2626' : status.key === 'balance' ? '#059669' : '#0284c7';
+        slider.style.setProperty('--track-bg', `linear-gradient(90deg, ${accent} 0%, ${accent} ${trackPct}%, #cbd5e1 ${trackPct}%, #cbd5e1 100%)`);
+
+        presetBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(Number(btn.dataset.preset) === m));
+        });
+
+        tickEls.forEach((tick) => {
+          tick.classList.toggle('is-current', Number(tick.dataset.tick) === m);
+        });
+      }
+
+      slider.addEventListener('input', (e) => updateCalculator(e.target.value));
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => updateCalculator(btn.dataset.preset));
+      });
+
+      // 4. Кнопка «Показать рекомендацию» -> модальное окно + переход к Блоку 6
+      const openModalBtn = document.getElementById('open-recommendation-btn');
+      const modal = document.getElementById('recommendation-modal');
+      const closeModalBtn = document.getElementById('modal-close-btn');
+      const dismissModalBtn = document.getElementById('modal-dismiss-btn');
+      const jumpPlanBtn = document.getElementById('modal-jump-btn');
+      const decisionSection = document.getElementById('decision-section');
+      const mainEl = document.querySelector('main');
+      let highlightTimer = null;
+
+      function getModalFocusable() {
+        return Array.from(modal.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'));
+      }
+
+      function openModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        if (mainEl) mainEl.inert = true;
+        closeModalBtn.focus();
+      }
+
+      function closeModal(restoreFocus = true) {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (mainEl) mainEl.inert = false;
+        if (restoreFocus) openModalBtn.focus();
+      }
+
+      openModalBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', () => closeModal(true));
+      dismissModalBtn.addEventListener('click', () => closeModal(true));
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(true);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          closeModal(true);
+          return;
+        }
+        if (e.key === 'Tab') {
+          const items = getModalFocusable();
+          if (items.length === 0) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      jumpPlanBtn.addEventListener('click', () => {
+        closeModal(false);
+        decisionSection.focus({ preventScroll: true });
+        decisionSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        decisionSection.classList.remove('is-highlighted');
+        void decisionSection.offsetWidth;
+        decisionSection.classList.add('is-highlighted');
+        if (highlightTimer) clearTimeout(highlightTimer);
+        highlightTimer = setTimeout(() => {
+          decisionSection.classList.remove('is-highlighted');
+        }, 2200);
+      });
+
+      // Инициализация состояний по умолчанию
+      setPeriod('august');
+      setFunnel('warm');
+      updateCalculator(7);
+    })();
+  </script>
+</body>
+</html>
