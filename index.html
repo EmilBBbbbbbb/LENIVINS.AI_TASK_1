@@ -10,53 +10,75 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#2563EB" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M8 22V14M16 22V10M24 22V16' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0f1011" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1011'/%3E%3Cpath d='M9 23V14' stroke='%2300b3dd' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 23V9' stroke='%23847dff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M23 23V16' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      /* Origin Financial — Colors */
+      --color-iris-gleam: #847dff;
+      --color-cyan-signal: #00b3dd;
+      --color-pale-iris: #d1c9ff;
+      --color-deep-iris: #4b49aa;
+      --color-orchid-bloom: #dd90d8;
+      --color-periwinkle: #90b8f0;
 
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
+      --color-obsidian: #0f1011;
+      --color-abyss: #090a0b;
+      --color-graphite: #2e2e2e;
+      --color-steel: #3f4041;
+      --color-silver: #cacaca;
+      --color-fog: #6a6b6b;
+      --color-ash: #9f9fa0;
+      --color-cloud: #f5f5f7;
+      --color-pure: #ffffff;
+      --color-void: #000000;
 
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --primary-border: #bfdbfe;
+      /* Semantic Status Tokens (WCAG AA on dark) */
+      --status-deficit-text: #fecaca;
+      --status-deficit-bg: #3b1216;
+      --status-deficit-border: rgba(248, 113, 113, 0.35);
+      --status-deficit-fill: #ef4444;
+      --status-deficit-accent: #f87171;
 
-      --accent-hot: #ea580c;
-      --accent-hot-soft: #fff7ed;
-      --accent-hot-border: #fed7aa;
+      --status-balance-text: #a7f3d0;
+      --status-balance-bg: #0d2e22;
+      --status-balance-border: rgba(52, 211, 153, 0.35);
+      --status-balance-fill: #10b981;
+      --status-balance-accent: #34d399;
 
-      --balance: #059669;
-      --balance-soft: #ecfdf5;
-      --balance-border: #a7f3d0;
+      --status-reserve-text: #bae6fd;
+      --status-reserve-bg: #0b2836;
+      --status-reserve-border: rgba(0, 179, 221, 0.35);
+      --status-reserve-fill: #00b3dd;
 
-      --deficit: #dc2626;
-      --deficit-soft: #fef2f2;
-      --deficit-border: #fecaca;
+      /* Approved Structural Gradients */
+      --grad-dark-chrome: linear-gradient(135deg, rgb(43, 43, 44), rgb(19, 19, 19));
+      --grad-sky-atmosphere: linear-gradient(
+        180deg,
+        rgb(15, 16, 17) 0%,
+        rgb(19, 29, 39) 26%,
+        rgba(26, 71, 136, 0.58) 54%,
+        rgba(64, 138, 193, 0.22) 78%,
+        rgb(15, 16, 17) 100%
+      );
 
-      --reserve: #0284c7;
-      --reserve-soft: #f0f9ff;
-      --reserve-border: #bae6fd;
+      /* Three-Voice Typography */
+      --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
-      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
+      /* Radii & Spacing */
+      --radius-control: 8px;
+      --radius-card: 16px;
+      --radius-tile: 30px;
+      --radius-pill: 9999px;
+      --container: 1200px;
 
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --radius-full: 999px;
-      --container: 1120px;
+      /* Single approved shadow token */
+      --shadow-lg: rgba(0, 0, 0, 0.2) 0px 18px 20px 0px;
     }
 
     *, *::before, *::after {
@@ -70,16 +92,15 @@
 
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      background: var(--color-obsidian);
+      color: var(--color-ash);
       line-height: 1.5;
-      font-size: 15px;
+      font-size: 16px;
       overflow-x: clip;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     h1, h2, h3, p {
@@ -91,332 +112,489 @@
       color: inherit;
     }
 
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
     :focus-visible {
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--color-pure);
       outline-offset: 2px;
     }
 
-    .page-wrap {
+    .container {
       width: 100%;
       max-width: var(--container);
       margin: 0 auto;
-      padding: 20px 20px 56px;
+      padding: 0 24px;
     }
 
-    /* Block spacing */
-    .block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
-      min-width: 0;
+    /* Sticky Glassmorphic Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 16, 17, 0.72);
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .block-head {
+    .header-inner {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
+      min-height: 64px;
+      padding: 10px 0;
       flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .block-head-text {
-      min-width: 0;
-      flex: 1 1 280px;
-    }
-
-    .step-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .block-title {
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .block-subtitle {
-      margin-top: 6px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      max-width: 68ch;
-    }
-
-    /* Block 1: Hero */
-    .hero {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: linear-gradient(90deg, #2563eb 0%, #0284c7 60%, #059669 100%);
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--text);
+      color: var(--color-pure);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: -0.01em;
     }
 
     .brand-mark {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
-      background: var(--primary);
+      border-radius: var(--radius-control);
+      background: var(--color-graphite);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .hero-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
+    .header-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-ash);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Typography Helpers */
+    .eyebrow-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 6px 10px;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--color-cloud);
     }
 
-    .hero-meta .dot {
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: var(--border-strong);
-      display: inline-block;
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--color-ash);
     }
 
-    .hero-main {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(30px, 3.8vw, 44px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--color-cloud);
     }
 
-    .hero-copy {
-      flex: 1 1 480px;
-      min-width: 0;
-    }
-
-    .hero-title {
-      font-size: clamp(24px, 3.2vw, 34px);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-
-    .hero-verdict {
+    .section-subtitle {
       margin-top: 12px;
-      font-size: 15.5px;
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 17px;
       line-height: 1.5;
-      color: var(--text-secondary);
-      max-width: 66ch;
+      color: var(--color-ash);
+      max-width: 62ch;
     }
 
-    .hero-verdict strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
+    /* Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 0 22px;
-      border-radius: var(--radius-sm);
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: var(--radius-control);
       border: none;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 600;
+      background: var(--color-pure);
+      color: var(--color-void);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.2;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      box-shadow: var(--shadow-lg);
+      transition: opacity 0.2s ease, background-color 0.2s ease;
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+      background: var(--color-cloud);
     }
 
     .btn-primary:active {
-      transform: translateY(1px);
+      opacity: 0.88;
     }
 
-    .btn-secondary {
+    .btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--color-pure);
+      background: transparent;
+      color: var(--color-pure);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.2;
       cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn-secondary:hover {
-      background: var(--surface-subtle);
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.10);
     }
 
+    /* Hero Band (Sky Atmosphere Gradient) */
+    .hero-band {
+      background: var(--grad-sky-atmosphere);
+      padding: 56px 0 60px;
+    }
+
+    .hero-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(36px, 5.8vw, 72px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--color-pure);
+      max-width: 18ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-verdict {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.5;
+      color: var(--color-cloud);
+      max-width: 620px;
+    }
+
+    .hero-verdict strong {
+      font-weight: 500;
+      color: var(--color-pure);
+    }
+
+    .hero-sources {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: rgba(245, 245, 247, 0.72);
+    }
+
+    /* 4 KPI Cards in Hero */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
+      background: var(--color-graphite);
+      border-radius: var(--radius-card);
+      padding: 24px 22px;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .kpi-card.is-danger {
-      background: var(--deficit-soft);
-      border-color: var(--deficit-border);
+    .kpi-card.is-silver {
+      background: var(--color-silver);
+      border-radius: var(--radius-tile);
+      color: var(--color-void);
     }
 
-    .kpi-card.is-accent {
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
+    .kpi-card.is-deep-iris {
+      background: var(--color-deep-iris);
+      border-radius: var(--radius-tile);
+      color: var(--color-pure);
     }
 
     .kpi-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-      line-height: 1.3;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-ash);
     }
 
-    .kpi-card.is-danger .kpi-label {
-      color: #991b1b;
+    .kpi-card.is-silver .kpi-label {
+      color: #262626;
     }
 
-    .kpi-card.is-accent .kpi-label {
-      color: #1e40af;
+    .kpi-card.is-deep-iris .kpi-label {
+      color: rgba(255, 255, 255, 0.84);
     }
 
     .kpi-value {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--color-pure);
     }
 
-    .kpi-card.is-danger .kpi-value {
-      color: var(--deficit);
-    }
-
-    .kpi-card.is-accent .kpi-value {
-      color: var(--primary);
+    .kpi-card.is-silver .kpi-value {
+      color: var(--color-void);
     }
 
     .kpi-note {
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.35;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--color-ash);
     }
 
-    /* Segmented control */
+    .kpi-card.is-silver .kpi-note {
+      color: #1f1f1f;
+    }
+
+    .kpi-card.is-deep-iris .kpi-note {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Alternating Full-Bleed Bands */
+    .band {
+      padding: 64px 0;
+    }
+
+    .band.is-abyss {
+      background: var(--color-abyss);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .band.is-obsidian {
+      background: var(--color-obsidian);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .section-head-copy {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .section-eyebrow {
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    /* Segmented Controls (Recessed Abyss Track + Steel Active) */
     .segmented {
       display: inline-flex;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 3px;
-      gap: 3px;
+      background: var(--color-abyss);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-control);
+      padding: 4px;
+      gap: 4px;
       max-width: 100%;
     }
 
+    .band.is-abyss .segmented {
+      background: var(--color-obsidian);
+    }
+
     .seg-btn {
-      min-height: 40px;
-      padding: 6px 14px;
-      border: none;
-      border-radius: 7px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: 6px;
       background: transparent;
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 600;
+      color: var(--color-ash);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     .seg-btn:hover {
-      color: var(--text);
+      color: var(--color-pure);
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .seg-btn[aria-pressed="true"] {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      background: var(--color-steel);
+      color: var(--color-pure);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
-    /* Block 2: Flow dynamics */
+    /* Surface Cards */
+    .surface-graphite {
+      background: var(--color-graphite);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .surface-chrome {
+      background: var(--grad-dark-chrome);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .feature-tile {
+      border-radius: var(--radius-tile);
+      padding: 32px;
+      min-width: 0;
+    }
+
+    .tile-orchid {
+      background: var(--color-orchid-bloom);
+      color: var(--color-obsidian);
+    }
+
+    .tile-iris {
+      background: var(--color-iris-gleam);
+      color: var(--color-obsidian);
+    }
+
+    .tile-periwinkle {
+      background: var(--color-periwinkle);
+      color: var(--color-obsidian);
+    }
+
+    .tile-deep-iris {
+      background: var(--color-deep-iris);
+      color: var(--color-pure);
+    }
+
+    .tile-silver {
+      background: var(--color-silver);
+      color: var(--color-void);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-mono-dark {
+      background: rgba(15, 16, 17, 0.12);
+      color: var(--color-obsidian);
+      border-color: rgba(15, 16, 17, 0.22);
+    }
+
+    .badge-mono-light {
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--color-cloud);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .badge-deficit {
+      background: var(--status-deficit-bg);
+      color: var(--status-deficit-text);
+      border-color: var(--status-deficit-border);
+    }
+
+    .badge-balance {
+      background: var(--status-balance-bg);
+      color: var(--status-balance-text);
+      border-color: var(--status-balance-border);
+    }
+
+    .badge-reserve {
+      background: var(--status-reserve-bg);
+      color: var(--status-reserve-text);
+      border-color: var(--status-reserve-border);
+    }
+
+    /* Block 2: Flow Dynamics */
     .flow-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
     }
 
-    .subcard {
-      background: #fcfdff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
+    .flow-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
       min-width: 0;
     }
 
@@ -424,48 +602,51 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 22px;
     }
 
     .mini-kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
       min-width: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .mini-kpi-label {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-      line-height: 1.25;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ash);
     }
 
     .mini-kpi-val {
-      margin-top: 4px;
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.05;
+      color: var(--color-pure);
     }
 
-    .mini-kpi-val.is-warm { color: var(--primary); }
-    .mini-kpi-val.is-hot { color: var(--accent-hot); }
+    .mini-kpi-val.is-warm { color: var(--color-cyan-signal); }
+    .mini-kpi-val.is-hot { color: var(--color-orchid-bloom); }
 
     .mini-kpi-delta {
-      margin-top: 3px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--balance);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--status-balance-accent);
     }
 
     .mini-kpi-delta.is-base {
-      color: var(--text-muted);
-      font-weight: 500;
+      color: var(--color-fog);
     }
 
     .chart-legend {
@@ -474,9 +655,12 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-ash);
+      margin-bottom: 10px;
     }
 
     .legend-items {
@@ -488,13 +672,14 @@
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      color: var(--color-cloud);
     }
 
     .swatch {
       width: 10px;
       height: 10px;
-      border-radius: 3px;
+      border-radius: 2px;
       display: inline-block;
     }
 
@@ -509,12 +694,8 @@
     }
 
     .bar-group:focus-visible .bar-hit {
-      stroke: var(--primary);
-      stroke-width: 2;
-    }
-
-    .bar-bg {
-      transition: opacity 0.2s ease, fill 0.2s ease;
+      stroke: var(--color-pure);
+      stroke-width: 1.5;
     }
 
     .bar-rect {
@@ -522,77 +703,32 @@
     }
 
     .bar-group.is-inactive .bar-rect {
-      opacity: 0.36;
+      opacity: 0.34;
     }
 
     .bar-group:hover .bar-rect {
-      opacity: 0.88;
+      opacity: 0.85;
     }
 
     .bar-group.is-active .bar-rect {
       opacity: 1;
     }
 
-    .peak-box {
-      background: var(--accent-hot-soft);
-      border: 1px solid var(--accent-hot-border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .box-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
+    .tile-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: var(--radius-full);
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
-    .badge-primary {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-    }
-
-    .badge-hot {
-      background: #ffedd5;
-      color: #c2410c;
-      border: 1px solid var(--accent-hot-border);
-    }
-
-    .badge-balance {
-      background: var(--balance-soft);
-      color: #047857;
-      border: 1px solid var(--balance-border);
-    }
-
-    .badge-deficit {
-      background: var(--deficit-soft);
-      color: var(--deficit);
-      border: 1px solid var(--deficit-border);
-    }
-
-    .badge-reserve {
-      background: var(--reserve-soft);
-      color: #0369a1;
-      border: 1px solid var(--reserve-border);
+    .tile-heading {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
     }
 
     .peak-grid {
@@ -602,77 +738,82 @@
     }
 
     .peak-item {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--accent-hot-border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      background: rgba(15, 16, 17, 0.08);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
       min-width: 0;
     }
 
     .peak-num {
-      font-size: 20px;
-      font-weight: 800;
-      color: #c2410c;
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.0;
+      color: var(--color-obsidian);
     }
 
     .peak-desc {
-      margin-top: 2px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      line-height: 1.25;
+      margin-top: 6px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #1f1a20;
     }
 
-    /* 24h timeline */
+    /* 24h Timeline */
     .timeline-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
+      background: var(--color-graphite);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .timeline-track {
       position: relative;
       height: 36px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background: var(--color-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       overflow: hidden;
-      margin: 10px 0 8px;
+      margin: 14px 0 8px;
       display: flex;
     }
 
     .tl-seg-day {
-      width: 77.0833%; /* 00:00 -> 18:30 (18.5h / 24h) */
+      width: 77.0833%;
       height: 100%;
-      background: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .tl-seg-peak {
-      width: 16.6667%; /* 18:30 -> 22:30 (4h / 24h) */
+      width: 16.6667%;
       height: 100%;
-      background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+      background: var(--color-cyan-signal);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
+      color: var(--color-void);
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 500;
       white-space: nowrap;
     }
 
     .tl-seg-night {
-      width: 6.25%; /* 22:30 -> 24:00 (1.5h / 24h) */
+      width: 6.25%;
       height: 100%;
-      background: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .timeline-ticks {
       position: relative;
       height: 18px;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--color-fog);
+      margin-bottom: 14px;
     }
 
     .timeline-ticks span {
@@ -683,7 +824,7 @@
 
     .timeline-ticks .t-0 { left: 0; }
     .timeline-ticks .t-12 { left: 50%; transform: translateX(-50%); }
-    .timeline-ticks .t-1830 { left: 77.0833%; transform: translateX(-50%); color: var(--primary); font-weight: 700; }
+    .timeline-ticks .t-1830 { left: 77.0833%; transform: translateX(-50%); color: var(--color-cloud); font-weight: 500; }
     .timeline-ticks .t-24 { right: 0; }
 
     .timeline-split {
@@ -692,59 +833,49 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 12.5px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
     }
 
     .split-prime strong {
-      color: var(--primary);
-      font-weight: 700;
+      color: var(--color-pure);
+      font-weight: 500;
     }
 
     .split-rest {
-      color: var(--text-muted);
+      color: var(--color-fog);
     }
 
-    /* Block 3: Outsource vs Speed */
+    /* Block 3: Outsource vs SLA */
     .compare-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .compare-panel {
-      border-radius: var(--radius-md);
-      padding: 20px;
-      min-width: 0;
-    }
-
-    .compare-panel.is-ops {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-    }
-
-    .compare-panel.is-sla {
-      background: var(--deficit-soft);
-      border: 1px solid var(--deficit-border);
-    }
-
-    .panel-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.08;
+      color: var(--color-cloud);
     }
 
     .panel-sub {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--color-ash);
+      margin-bottom: 20px;
     }
 
     .ops-grid {
@@ -754,190 +885,192 @@
     }
 
     .ops-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 16px;
       min-width: 0;
     }
 
     .ops-val {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.05;
+      color: var(--color-pure);
     }
 
     .ops-label {
-      margin-top: 3px;
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.3;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--color-ash);
+      line-height: 1.35;
     }
 
     .sla-hero {
-      background: var(--surface);
-      border: 1px solid var(--deficit-border);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
+      background: var(--color-abyss);
+      border: 1px solid var(--status-deficit-border);
+      border-radius: 12px;
+      padding: 18px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
     .sla-hero-val {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--deficit);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 38px;
+      line-height: 1.0;
+      color: var(--color-pure);
     }
 
     .sla-hero-label {
-      font-size: 12.5px;
-      color: #991b1b;
-      font-weight: 600;
-      margin-top: 2px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--status-deficit-text);
     }
 
     .sla-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
     }
 
     .sla-row-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
-      font-size: 13px;
-      margin-bottom: 5px;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 7px;
     }
 
     .sla-row-name {
-      color: var(--text);
-      font-weight: 500;
+      color: var(--color-cloud);
+      font-weight: 300;
     }
 
     .sla-row-val {
-      font-weight: 800;
-      color: var(--deficit);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--status-deficit-text);
       white-space: nowrap;
-    }
-
-    .sla-row-val.is-warn {
-      color: #b45309;
     }
 
     .bar-track {
       height: 10px;
-      border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--deficit-border);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      border-radius: var(--radius-full);
+      border-radius: var(--radius-pill);
     }
 
-    .bar-fill.is-red { background: var(--deficit); }
-    .bar-fill.is-amber { background: #d97706; }
+    .bar-fill.is-deficit { background: var(--status-deficit-fill); }
+    .bar-fill.is-orchid { background: var(--color-orchid-bloom); }
 
     .callout-strip {
       margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      border-left: 3px solid var(--deficit);
-      font-size: 13.5px;
-      color: var(--text-secondary);
+      padding: 18px 22px;
+      border-radius: var(--radius-card);
+      background: var(--color-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 14.5px;
+      font-weight: 300;
+      color: var(--color-ash);
+      line-height: 1.55;
     }
 
     .callout-strip strong {
-      color: var(--text);
+      color: var(--color-pure);
+      font-weight: 500;
     }
 
     /* Block 4: Sales Funnel */
     .funnel-body {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
-      gap: 20px;
+      gap: 16px;
       align-items: stretch;
     }
 
     .funnel-stages {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
       justify-content: center;
     }
 
     .stage-row {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .stage-meta {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10px;
+      gap: 12px;
     }
 
     .stage-name {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--color-cloud);
     }
 
     .stage-num {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--primary);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--color-pure);
       white-space: nowrap;
-      transition: color 0.25s ease;
     }
 
     .stage-num span {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .stage-num.is-hot {
-      color: var(--accent-hot);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-fog);
+      margin-left: 2px;
     }
 
     .stage-track {
-      height: 36px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      height: 40px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-control);
       overflow: hidden;
-      position: relative;
       display: flex;
       align-items: center;
     }
 
     .stage-fill {
       height: 100%;
-      border-radius: 9px 0 0 9px;
-      background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+      background: var(--color-cyan-signal);
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding: 0 10px;
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+      padding: 0 12px;
+      color: var(--color-void);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -947,76 +1080,79 @@
     }
 
     .stage-fill.is-hot {
-      background: linear-gradient(90deg, #c2410c 0%, #9a3412 100%);
+      background: var(--color-orchid-bloom);
     }
 
     .stage-out-label {
-      margin-left: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary);
+      margin-left: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-cloud);
       white-space: nowrap;
     }
 
     .stage-out-label.is-hot {
-      color: #9a3412;
+      color: var(--color-orchid-bloom);
     }
 
     .funnel-insight {
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      border-radius: var(--radius-md);
-      padding: 20px;
+      border-radius: var(--radius-tile);
+      padding: 32px;
+      background: var(--color-periwinkle);
+      color: var(--color-obsidian);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 20px;
       min-width: 0;
+      transition: background-color 0.25s ease;
     }
 
     .funnel-insight.is-hot {
-      background: var(--accent-hot-soft);
-      border-color: var(--accent-hot-border);
+      background: var(--color-iris-gleam);
+      color: var(--color-obsidian);
     }
 
     .insight-mult {
-      font-size: 36px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      color: var(--primary);
-    }
-
-    .funnel-insight.is-hot .insight-mult {
-      color: var(--accent-hot);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(34px, 4vw, 44px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--color-obsidian);
     }
 
     .insight-text {
-      font-size: 13.5px;
+      margin-top: 12px;
+      font-size: 14.5px;
       line-height: 1.5;
-      color: var(--text-secondary);
+      color: #16171a;
     }
 
     .insight-text strong {
-      color: var(--text);
+      font-weight: 500;
+      color: var(--color-void);
     }
 
     .compare-chips {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-strong);
-      font-size: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(15, 16, 17, 0.16);
     }
 
     .chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-      padding: 4px 10px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      background: rgba(15, 16, 17, 0.10);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-obsidian);
     }
 
     /* Block 5: Calculator */
@@ -1031,24 +1167,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-full);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--color-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--color-ash);
     }
 
     .assumption-pill strong {
-      color: var(--text);
-      font-weight: 700;
+      color: var(--color-pure);
+      font-weight: 500;
     }
 
     .calc-panel {
-      background: #f8fbff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
       margin-bottom: 16px;
     }
 
@@ -1058,13 +1193,22 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .calc-label {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--color-cloud);
+    }
+
+    .calc-label span {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1;
+      color: var(--color-pure);
+      margin-left: 6px;
+      vertical-align: -2px;
     }
 
     .preset-row {
@@ -1074,39 +1218,42 @@
     }
 
     .preset-btn {
-      min-height: 40px;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-control);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--color-obsidian);
+      color: var(--color-ash);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .preset-btn:hover {
-      border-color: var(--text-muted);
-      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: var(--color-pure);
     }
 
     .preset-btn[aria-pressed="true"].is-deficit {
-      background: var(--deficit-soft);
-      border-color: var(--deficit);
-      color: var(--deficit);
+      background: var(--status-deficit-bg);
+      border-color: var(--status-deficit-accent);
+      color: var(--status-deficit-text);
     }
 
     .preset-btn[aria-pressed="true"].is-balance {
-      background: var(--balance-soft);
-      border-color: var(--balance);
-      color: var(--balance);
+      background: var(--status-balance-bg);
+      border-color: var(--status-balance-accent);
+      color: var(--status-balance-text);
     }
 
     .preset-btn[aria-pressed="true"].is-reserve {
-      background: var(--reserve-soft);
-      border-color: var(--reserve);
-      color: var(--reserve);
+      background: var(--status-reserve-bg);
+      border-color: var(--color-cyan-signal);
+      color: var(--status-reserve-text);
     }
 
     .slider-wrap {
@@ -1121,18 +1268,18 @@
       background: transparent;
       outline: none;
       cursor: pointer;
-      --track-bg: linear-gradient(90deg, #059669 0%, #059669 37.5%, #cbd5e1 37.5%, #cbd5e1 100%);
+      --track-bg: linear-gradient(90deg, #10b981 0%, #10b981 37.5%, rgba(255,255,255,0.16) 37.5%, rgba(255,255,255,0.16) 100%);
     }
 
     input[type="range"].shift-slider::-webkit-slider-runnable-track {
-      height: 8px;
-      border-radius: var(--radius-full);
+      height: 6px;
+      border-radius: var(--radius-pill);
       background: var(--track-bg);
     }
 
     input[type="range"].shift-slider::-moz-range-track {
-      height: 8px;
-      border-radius: var(--radius-full);
+      height: 6px;
+      border-radius: var(--radius-pill);
       background: var(--track-bg);
     }
 
@@ -1141,13 +1288,13 @@
       appearance: none;
       width: 26px;
       height: 26px;
-      margin-top: -9px;
+      margin-top: -10px;
       border-radius: 50%;
-      background: var(--primary);
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      background: var(--color-pure);
+      border: 3px solid var(--color-obsidian);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.15s ease;
     }
 
     input[type="range"].shift-slider::-webkit-slider-thumb:hover {
@@ -1158,29 +1305,29 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: var(--primary);
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      background: var(--color-pure);
+      border: 3px solid var(--color-obsidian);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
       cursor: pointer;
     }
 
     .slider-ticks {
       display: flex;
       justify-content: space-between;
-      margin-top: 8px;
+      margin-top: 4px;
       padding: 0 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-fog);
     }
 
     .slider-ticks span.is-current {
-      color: var(--primary);
-      font-weight: 800;
+      color: var(--color-pure);
+      font-weight: 500;
     }
 
     .calc-readout {
-      margin-top: 18px;
+      margin-top: 20px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
@@ -1188,177 +1335,197 @@
     }
 
     .readout-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
       min-width: 0;
     }
 
     .readout-label {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--color-fog);
     }
 
     .readout-val {
-      margin-top: 4px;
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.15;
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.02;
+      color: var(--color-pure);
     }
 
     .readout-sub {
-      margin-top: 3px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--color-ash);
     }
 
     .status-box {
-      border-radius: var(--radius-sm);
-      padding: 14px;
+      border-radius: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 6px;
+      gap: 10px;
       border: 1px solid transparent;
       min-width: 0;
     }
 
     .status-box.is-deficit {
-      background: var(--deficit-soft);
-      border-color: var(--deficit-border);
+      background: var(--status-deficit-bg);
+      border-color: var(--status-deficit-border);
     }
 
     .status-box.is-balance {
-      background: var(--balance-soft);
-      border-color: var(--balance-border);
+      background: var(--status-balance-bg);
+      border-color: var(--status-balance-border);
     }
 
     .status-box.is-reserve {
-      background: var(--reserve-soft);
-      border-color: var(--reserve-border);
+      background: var(--status-reserve-bg);
+      border-color: var(--status-reserve-border);
     }
 
     .status-comment {
-      font-size: 12.5px;
-      line-height: 1.4;
-      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--color-cloud);
     }
 
-    /* Capacity gauge */
+    /* Capacity Gauge */
     .capacity-wrap {
-      margin-top: 16px;
+      margin-top: 20px;
     }
 
     .capacity-head {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--color-ash);
+      margin-bottom: 8px;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     .capacity-track {
       position: relative;
-      height: 14px;
-      background: #e2e8f0;
-      border-radius: var(--radius-full);
+      height: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-pill);
       overflow: hidden;
     }
 
     .capacity-fill {
       height: 100%;
-      border-radius: var(--radius-full);
+      border-radius: var(--radius-pill);
       transition: width 0.25s ease, background-color 0.25s ease;
     }
 
-    .capacity-fill.is-deficit { background: var(--deficit); }
-    .capacity-fill.is-balance { background: var(--balance); }
-    .capacity-fill.is-reserve { background: var(--reserve); }
+    .capacity-fill.is-deficit { background: var(--status-deficit-fill); }
+    .capacity-fill.is-balance { background: var(--status-balance-fill); }
+    .capacity-fill.is-reserve { background: var(--status-reserve-fill); }
 
     .capacity-marker {
       position: absolute;
-      top: -2px;
-      bottom: -2px;
-      left: 55.5556%; /* 100% load / 180% scale */
+      top: -3px;
+      bottom: -3px;
+      left: 55.5556%;
       width: 2px;
-      background: var(--text);
+      background: var(--color-pure);
     }
 
     .capacity-scale {
       position: relative;
-      height: 16px;
-      margin-top: 4px;
-      font-size: 11px;
-      color: var(--text-muted);
+      height: 18px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: var(--color-fog);
     }
 
     .capacity-scale .mark-zero { position: absolute; left: 0; }
-    .capacity-scale .mark-norm { position: absolute; left: 55.5556%; transform: translateX(-50%); color: var(--text); font-weight: 700; white-space: nowrap; }
+    .capacity-scale .mark-norm { position: absolute; left: 55.5556%; transform: translateX(-50%); color: var(--color-cloud); font-weight: 500; white-space: nowrap; }
     .capacity-scale .mark-max { position: absolute; right: 0; }
 
-    /* Summary staffing cards */
+    /* Summary Staffing Cards */
     .staff-summary {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .staff-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      background: var(--surface);
+      background: var(--color-graphite);
+      border-radius: var(--radius-card);
+      padding: 26px;
       min-width: 0;
     }
 
     .staff-card.is-core {
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
+      background: var(--color-deep-iris);
+      border-radius: var(--radius-tile);
+      color: var(--color-pure);
     }
 
     .staff-card.is-final {
-      background: var(--balance-soft);
-      border-color: var(--balance-border);
+      background: var(--color-silver);
+      border-radius: var(--radius-tile);
+      color: var(--color-void);
     }
 
     .staff-num {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--text);
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1.0;
+      color: var(--color-pure);
     }
 
-    .staff-card.is-core .staff-num { color: var(--primary); }
-    .staff-card.is-final .staff-num { color: var(--balance); }
+    .staff-card.is-final .staff-num {
+      color: var(--color-void);
+    }
 
     .staff-title {
-      margin-top: 6px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-cloud);
     }
+
+    .staff-card.is-core .staff-title { color: rgba(255, 255, 255, 0.92); }
+    .staff-card.is-final .staff-title { color: #1c1c1c; }
 
     .staff-formula {
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.4;
+      margin-top: 8px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--color-ash);
     }
 
-    /* Block 6: Decision */
+    .staff-card.is-core .staff-formula { color: rgba(255, 255, 255, 0.86); }
+    .staff-card.is-final .staff-formula { color: #222222; }
+
+    /* Block 6: Decision — 3 Full-Bleed Origin Category Tiles */
     .decision-section {
-      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+      transition: box-shadow 0.3s ease;
     }
 
-    .decision-section.is-highlighted {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18), var(--shadow-md);
+    .decision-section.is-highlighted .decision-grid {
+      outline: 2px solid var(--color-pure);
+      outline-offset: 8px;
+      border-radius: 34px;
     }
 
     .decision-grid {
@@ -1368,72 +1535,77 @@
     }
 
     .decision-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      background: #fcfdff;
+      border-radius: var(--radius-tile);
+      padding: 32px;
+      color: var(--color-obsidian);
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
     }
 
-    .decision-card.is-answer {
-      background: var(--balance-soft);
-      border-color: var(--balance-border);
-    }
+    .decision-card.is-iris { background: var(--color-iris-gleam); }
+    .decision-card.is-orchid { background: var(--color-orchid-bloom); }
+    .decision-card.is-periwinkle { background: var(--color-periwinkle); }
 
     .decision-q {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.10em;
       text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .decision-card.is-answer .decision-q {
-      color: #047857;
+      color: rgba(15, 16, 17, 0.88);
     }
 
     .decision-h {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.25;
-      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--color-obsidian);
     }
 
     .decision-p {
-      font-size: 13.5px;
+      font-size: 14.5px;
       line-height: 1.5;
-      color: var(--text-secondary);
+      color: #16171a;
     }
 
     .decision-p strong {
-      color: var(--text);
+      font-weight: 500;
+      color: var(--color-void);
     }
 
     .plan-list {
       margin: 2px 0 0;
       padding-left: 18px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
+      font-size: 14.5px;
+      color: #16171a;
       line-height: 1.5;
     }
 
     .plan-list li + li {
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .plan-list strong {
-      color: var(--text);
+      font-weight: 500;
+      color: var(--color-void);
     }
 
     /* Footer */
-    .footer {
+    .site-footer {
+      background: var(--color-obsidian);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 40px;
       text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      padding: 8px 12px 0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-fog);
+      line-height: 1.6;
     }
 
     /* Modal */
@@ -1441,8 +1613,9 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(4px);
+      background: rgba(9, 10, 11, 0.78);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1461,15 +1634,15 @@
 
     .modal-dialog {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: calc(100vh - 32px);
       max-height: calc(100dvh - 32px);
       overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: var(--grad-dark-chrome);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-card);
       box-shadow: var(--shadow-lg);
-      padding: 24px;
+      padding: 28px;
       transform: translateY(10px) scale(0.98);
       transition: transform 0.2s ease;
     }
@@ -1482,56 +1655,61 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .modal-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-      margin-top: 6px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.08;
+      color: var(--color-pure);
+      margin-top: 10px;
     }
 
     .modal-close {
       width: 44px;
       height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
+      border-radius: var(--radius-control);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--color-obsidian);
+      color: var(--color-cloud);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 20px;
+      font-size: 22px;
       line-height: 1;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .modal-close:hover {
-      background: var(--surface-subtle);
-      color: var(--text);
+      background: var(--color-steel);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .modal-body {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      font-size: 14px;
-      color: var(--text-secondary);
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 300;
+      color: var(--color-ash);
       line-height: 1.5;
     }
 
     .modal-point {
-      background: var(--surface-subtle);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      background: var(--color-obsidian);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px;
     }
 
     .modal-point strong {
-      color: var(--text);
+      color: var(--color-pure);
+      font-weight: 500;
     }
 
     .modal-actions {
@@ -1539,7 +1717,7 @@
       justify-content: flex-end;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 20px;
+      margin-top: 22px;
     }
 
     body.modal-open {
@@ -1547,68 +1725,122 @@
     }
 
     /* Responsive */
-    @media (max-width: 920px) {
+    @media (max-width: 980px) {
       .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .flow-layout,
       .compare-grid,
-      .funnel-body {
+      .funnel-body,
+      .decision-grid,
+      .staff-summary {
         grid-template-columns: 1fr;
       }
 
       .calc-readout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .decision-grid,
-      .staff-summary {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (max-width: 560px) {
-      .page-wrap {
-        padding: 12px 12px 40px;
+      .container {
+        padding: 0 14px;
       }
 
-      .hero,
-      .block {
-        padding: 18px 14px;
-        border-radius: 14px;
-        margin-bottom: 14px;
-      }
-
-      .subcard,
-      .compare-panel,
-      .calc-panel {
-        padding: 14px 12px;
-      }
-
-      .block-title {
-        font-size: 19px;
-      }
-
-      .hero-verdict {
-        font-size: 14.5px;
-      }
-
-      .hero-main .btn-primary {
-        width: 100%;
-      }
-
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .header-inner {
+        padding: 10px 0;
         gap: 8px;
       }
 
+      .header-meta {
+        font-size: 9.5px;
+        padding: 5px 10px;
+      }
+
+      .hero-band {
+        padding: 36px 0 40px;
+      }
+
+      .hero-center {
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .eyebrow-pill {
+        font-size: 10px;
+        padding: 6px 14px;
+      }
+
+      .hero-title {
+        font-size: 34px;
+        line-height: 1.04;
+      }
+
+      .hero-verdict {
+        font-size: 15px;
+      }
+
+      .hero-center .btn-primary {
+        width: 100%;
+      }
+
+      .band {
+        padding: 40px 0;
+      }
+
+      .section-head {
+        margin-bottom: 22px;
+        gap: 16px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .section-subtitle {
+        font-size: 15px;
+      }
+
+      .kpi-grid {
+        gap: 10px;
+      }
+
       .kpi-card {
-        padding: 12px;
+        padding: 16px 14px;
+        border-radius: 16px;
+      }
+
+      .kpi-card.is-silver,
+      .kpi-card.is-deep-iris {
+        border-radius: 20px;
       }
 
       .kpi-value {
-        font-size: 21px;
+        font-size: 26px;
+      }
+
+      .kpi-note {
+        font-size: 12px;
+      }
+
+      .surface-graphite,
+      .surface-chrome,
+      .timeline-box {
+        padding: 18px 14px;
+      }
+
+      .feature-tile,
+      .funnel-insight,
+      .decision-card,
+      .staff-card.is-core,
+      .staff-card.is-final {
+        padding: 22px 18px;
+        border-radius: 24px;
+      }
+
+      .staff-card {
+        padding: 20px 18px;
       }
 
       .segmented {
@@ -1619,8 +1851,7 @@
       .seg-btn {
         flex: 1 1 0;
         padding: 6px 8px;
-        font-size: 12.5px;
-        min-height: 44px;
+        font-size: 13px;
         white-space: normal;
         line-height: 1.15;
         text-align: center;
@@ -1634,6 +1865,38 @@
         grid-column: 1 / -1;
       }
 
+      .mini-kpi-val {
+        font-size: 26px;
+      }
+
+      .peak-grid,
+      .ops-grid {
+        gap: 8px;
+      }
+
+      .peak-num,
+      .ops-val {
+        font-size: 26px;
+      }
+
+      .tl-seg-peak {
+        font-size: 10px;
+      }
+
+      .preset-row {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .preset-btn {
+        flex: 1 1 0;
+        padding: 6px 4px;
+        font-size: 10px;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        text-align: center;
+      }
+
       .calc-readout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
@@ -1644,40 +1907,25 @@
         grid-column: 1 / -1;
       }
 
-      .ops-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+      .readout-val {
+        font-size: 26px;
       }
 
-      .ops-val {
-        font-size: 19px;
+      .sla-hero-val {
+        font-size: 30px;
       }
 
-      .peak-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .tl-seg-peak {
-        font-size: 10.5px;
-      }
-
-      .preset-row {
-        width: 100%;
-        gap: 6px;
-      }
-
-      .preset-btn {
-        flex: 1 1 0;
-        min-height: 44px;
-        padding: 6px 4px;
-        font-size: 11px;
-        white-space: nowrap;
-        text-align: center;
+      .decision-section.is-highlighted .decision-grid {
+        outline-offset: 4px;
+        border-radius: 26px;
       }
 
       .modal-dialog {
-        padding: 18px 16px;
+        padding: 20px 16px;
+      }
+
+      .modal-title {
+        font-size: 24px;
       }
 
       .modal-actions {
@@ -1691,15 +1939,15 @@
 
     @media (max-width: 390px) {
       .kpi-value {
-        font-size: 19px;
-      }
-
-      .readout-val {
-        font-size: 20px;
+        font-size: 23px;
       }
 
       .sla-hero-val {
-        font-size: 24px;
+        font-size: 27px;
+      }
+
+      .preset-btn {
+        font-size: 9.5px;
       }
     }
 
@@ -1712,205 +1960,209 @@
   </style>
 </head>
 <body>
-  <main class="page-wrap">
-
-    <!-- БЛОК 1. Hero / Executive Summary -->
-    <header class="hero" aria-label="Резюме решения">
-      <div class="hero-top">
+  <header class="site-header" aria-label="Верхняя панель отчёта">
+    <div class="container">
+      <div class="header-inner">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 12V7M8 12V3.5M13 12V8.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+              <path d="M3 12V7" stroke="#00b3dd" stroke-width="2" stroke-linecap="round" />
+              <path d="M8 12V3.5" stroke="#847dff" stroke-width="2" stroke-linecap="round" />
+              <path d="M13 12V8.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
             </svg>
           </span>
-          <span>NovaSkill · Executive Report</span>
+          <span>NovaSkill</span>
         </div>
-        <div class="hero-meta">
-          <span>Июнь–август 2026</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>7 дней в неделю</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>CRM, телефония, платформа курса</span>
-        </div>
+        <div class="header-meta">Июнь–август 2026 · 7 дней/нед</div>
       </div>
+    </div>
+  </header>
 
-      <div class="hero-main">
-        <div class="hero-copy">
-          <h1 class="hero-title">Переход на собственный отдел продаж NovaSkill: расчёт и&nbsp;рекомендация</h1>
+  <main>
+    <!-- БЛОК 1. Hero / Executive Summary -->
+    <section class="hero-band" aria-label="Резюме решения">
+      <div class="container">
+        <div class="hero-center">
+          <span class="eyebrow-pill">Executive Report · Задача №1</span>
+          <h1 class="hero-title"><em>Переход</em> на собственный отдел продаж NovaSkill</h1>
           <p class="hero-verdict">
-            <strong>Вердикт: переходить поэтапно за 1–2&nbsp;месяца.</strong>
+            <strong>Переходить поэтапно за 1–2&nbsp;месяца.</strong>
             Ядро&nbsp;— <strong>10 менеджеров (5/2, 7 в&nbsp;смене)</strong>, с&nbsp;резервом на&nbsp;отпуска, болезни и&nbsp;пики запусков&nbsp;— <strong>12&nbsp;человек</strong>.
           </p>
+          <button type="button" class="btn-primary" id="open-recommendation-btn" aria-haspopup="dialog" aria-controls="recommendation-modal">
+            Показать рекомендацию
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          </button>
+          <div class="hero-sources">CRM · Телефония · Платформа курса</div>
         </div>
-        <button type="button" class="btn-primary" id="open-recommendation-btn" aria-haspopup="dialog" aria-controls="recommendation-modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 12l2 2 4-4" />
-            <circle cx="12" cy="12" r="9" />
-          </svg>
-          Показать рекомендацию
-        </button>
-      </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <span class="kpi-label">Поток в августе / день</span>
-          <span class="kpi-value tabular">176 / 18</span>
-          <span class="kpi-note">тёплых (+91%) и горячих (+100%) с июня</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Вечерний прайм-тайм</span>
-          <span class="kpi-value tabular">64%</span>
-          <span class="kpi-note">приходят с 18:30 до 22:30 (7 дн/нед)</span>
-        </div>
-        <div class="kpi-card is-danger">
-          <span class="kpi-label">Медиана первого касания</span>
-          <span class="kpi-value tabular">8 ч 40 мин</span>
-          <span class="kpi-note">лишь 6% ответов за 15 мин, 65% — сначала бот</span>
-        </div>
-        <div class="kpi-card is-accent">
-          <span class="kpi-label">Расчётный штат</span>
-          <span class="kpi-value tabular">7 в смене</span>
-          <span class="kpi-note">10 чел. база 5/2 · 12 чел. с резервом</span>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Поток в августе / день</span>
+            <span class="kpi-value tabular">176 / 18</span>
+            <span class="kpi-note">тёплых (+91%) и горячих (+100%) с июня</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Вечерний прайм-тайм</span>
+            <span class="kpi-value tabular">64%</span>
+            <span class="kpi-note">приходят с 18:30 до 22:30 (7 дн/нед)</span>
+          </div>
+          <div class="kpi-card is-silver">
+            <span class="kpi-label">Медиана первого касания</span>
+            <span class="kpi-value tabular">8 ч 40 мин</span>
+            <span class="kpi-note">лишь 6% ответов за 15 мин, 65% — сначала бот</span>
+          </div>
+          <div class="kpi-card is-deep-iris">
+            <span class="kpi-label">Расчётный штат</span>
+            <span class="kpi-value tabular">7 в смене</span>
+            <span class="kpi-note">10 чел. база 5/2 · 12 чел. с резервом</span>
+          </div>
         </div>
       </div>
-    </header>
+    </section>
 
     <!-- БЛОК 2. Динамика потока и профиль нагрузки -->
-    <section class="block" aria-labelledby="block-flow-title">
-      <div class="block-head">
-        <div class="block-head-text">
-          <span class="step-label">Блок 2 · Спрос и пики</span>
-          <h2 class="block-title" id="block-flow-title">Динамика потока и профиль нагрузки</h2>
-          <p class="block-subtitle">За лето поток почти удвоился. Переключите месяц или нажмите на столбец графика, чтобы увидеть срез.</p>
-        </div>
-        <div class="segmented" role="group" aria-label="Выбор периода">
-          <button type="button" class="seg-btn" data-period="june" aria-pressed="false">Июнь</button>
-          <button type="button" class="seg-btn" data-period="july" aria-pressed="false">Июль</button>
-          <button type="button" class="seg-btn" data-period="august" aria-pressed="true">Август</button>
-        </div>
-      </div>
-
-      <div class="flow-layout">
-        <div class="subcard">
-          <div class="period-stats" aria-live="polite">
-            <div class="mini-kpi">
-              <div class="mini-kpi-label">Тёплых контактов / день</div>
-              <div class="mini-kpi-val is-warm tabular" id="period-warm">176</div>
-              <div class="mini-kpi-delta" id="period-warm-delta">+91% к июню</div>
-            </div>
-            <div class="mini-kpi">
-              <div class="mini-kpi-label">Горячих заявок / день</div>
-              <div class="mini-kpi-val is-hot tabular" id="period-hot">18</div>
-              <div class="mini-kpi-delta" id="period-hot-delta">+100% к июню</div>
-            </div>
-            <div class="mini-kpi">
-              <div class="mini-kpi-label">Тёплых на 1 горячую</div>
-              <div class="mini-kpi-val tabular" id="period-ratio">9,8 : 1</div>
-              <div class="mini-kpi-delta is-base" id="period-name-note">Август 2026</div>
-            </div>
+    <section class="band is-abyss" aria-labelledby="block-flow-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="mono-label section-eyebrow">02 · Спрос и пики</span>
+            <h2 class="section-title" id="block-flow-title">Динамика потока и профиль нагрузки</h2>
+            <p class="section-subtitle">За лето поток почти удвоился. Переключите месяц или нажмите на столбец графика, чтобы увидеть срез.</p>
           </div>
-
-          <div class="chart-legend">
-            <div class="legend-items">
-              <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Тёплые контакты</span>
-              <span class="legend-item"><span class="swatch" style="background:#ea580c"></span>Горячие заявки</span>
-            </div>
-            <span>Клик по столбцу меняет месяц</span>
+          <div class="segmented" role="group" aria-label="Выбор периода">
+            <button type="button" class="seg-btn" data-period="june" aria-pressed="false">Июнь</button>
+            <button type="button" class="seg-btn" data-period="july" aria-pressed="false">Июль</button>
+            <button type="button" class="seg-btn" data-period="august" aria-pressed="true">Август</button>
           </div>
-
-          <svg class="chart-svg" viewBox="0 0 420 226" role="group" aria-label="Интерактивная столбчатая диаграмма динамики тёплых контактов и горячих заявок за июнь, июль и август 2026 года">
-            <!-- Grid lines: y=190 (0), y=150 (50), y=110 (100), y=70 (150), y=30 (200); scale = 0.8 px/unit -->
-            <line x1="40" y1="30" x2="408" y2="30" stroke="#e2e8f0" stroke-dasharray="4 4" />
-            <line x1="40" y1="70" x2="408" y2="70" stroke="#e2e8f0" stroke-dasharray="4 4" />
-            <line x1="40" y1="110" x2="408" y2="110" stroke="#e2e8f0" stroke-dasharray="4 4" />
-            <line x1="40" y1="150" x2="408" y2="150" stroke="#e2e8f0" stroke-dasharray="4 4" />
-            <line x1="40" y1="190" x2="408" y2="190" stroke="#cbd5e1" stroke-width="1.2" />
-
-            <!-- Y-axis ticks -->
-            <text x="33" y="34" text-anchor="end" font-size="12" fill="#64748b">200</text>
-            <text x="33" y="74" text-anchor="end" font-size="12" fill="#64748b">150</text>
-            <text x="33" y="114" text-anchor="end" font-size="12" fill="#64748b">100</text>
-            <text x="33" y="154" text-anchor="end" font-size="12" fill="#64748b">50</text>
-            <text x="33" y="194" text-anchor="end" font-size="12" fill="#64748b">0</text>
-
-            <!-- June: warm 92 (h=73.6, y=116.4), hot 9 (h=7.2, y=182.8) -->
-            <g class="bar-group is-inactive" data-chart-period="june" role="button" tabindex="0" aria-pressed="false" aria-label="Показать данные за июнь: 92 тёплых, 9 горячих">
-              <rect class="bar-hit" x="52" y="14" width="102" height="204" rx="10" fill="transparent" />
-              <rect class="bar-rect" x="65" y="116.4" width="34" height="73.6" rx="5" fill="#2563eb" />
-              <text class="bar-num" x="82" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">92</text>
-              <rect class="bar-rect" x="107" y="182.8" width="30" height="7.2" rx="3" fill="#ea580c" />
-              <text class="bar-num" x="122" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">9</text>
-              <text class="bar-month" x="103" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Июнь</text>
-            </g>
-
-            <!-- July: warm 127 (h=101.6, y=88.4), hot 14 (h=11.2, y=178.8) -->
-            <g class="bar-group is-inactive" data-chart-period="july" role="button" tabindex="0" aria-pressed="false" aria-label="Показать данные за июль: 127 тёплых, 14 горячих">
-              <rect class="bar-hit" x="173" y="14" width="102" height="204" rx="10" fill="transparent" />
-              <rect class="bar-rect" x="186" y="88.4" width="34" height="101.6" rx="5" fill="#2563eb" />
-              <text class="bar-num" x="203" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">127</text>
-              <rect class="bar-rect" x="228" y="178.8" width="30" height="11.2" rx="3" fill="#ea580c" />
-              <text class="bar-num" x="243" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">14</text>
-              <text class="bar-month" x="224" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Июль</text>
-            </g>
-
-            <!-- August: warm 176 (h=140.8, y=49.2), hot 18 (h=14.4, y=175.6) -->
-            <g class="bar-group is-active" data-chart-period="august" role="button" tabindex="0" aria-pressed="true" aria-label="Показать данные за август: 176 тёплых, 18 горячих">
-              <rect class="bar-hit" x="294" y="14" width="102" height="204" rx="10" fill="#eff6ff" />
-              <rect class="bar-rect" x="307" y="49.2" width="34" height="140.8" rx="5" fill="#2563eb" />
-              <text class="bar-num" x="324" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#1e40af">176</text>
-              <rect class="bar-rect" x="349" y="175.6" width="30" height="14.4" rx="3" fill="#ea580c" />
-              <text class="bar-num" x="364" y="168" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">18</text>
-              <text class="bar-month" x="345" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Август</text>
-            </g>
-          </svg>
         </div>
 
-        <div>
-          <div class="peak-box">
-            <div class="box-title">
-              <span>Пики живого запуска</span>
-              <span class="badge badge-hot">2 дня пиковой нагрузки</span>
-            </div>
-            <div class="peak-grid">
-              <div class="peak-item">
-                <div class="peak-num tabular">420</div>
-                <div class="peak-desc">новых контактов в день (среднее)</div>
+        <div class="flow-layout">
+          <div class="surface-graphite">
+            <div class="period-stats" aria-live="polite">
+              <div class="mini-kpi">
+                <div class="mini-kpi-label">Тёплых / день</div>
+                <div class="mini-kpi-val is-warm tabular" id="period-warm">176</div>
+                <div class="mini-kpi-delta" id="period-warm-delta">+91% к июню</div>
               </div>
-              <div class="peak-item">
-                <div class="peak-num tabular">690</div>
-                <div class="peak-desc">максимальный пик контактов за день</div>
+              <div class="mini-kpi">
+                <div class="mini-kpi-label">Горячих / день</div>
+                <div class="mini-kpi-val is-hot tabular" id="period-hot">18</div>
+                <div class="mini-kpi-delta" id="period-hot-delta">+100% к июню</div>
               </div>
-              <div class="peak-item">
-                <div class="peak-num tabular">86</div>
-                <div class="peak-desc">пик горячих заявок за день</div>
-              </div>
-              <div class="peak-item">
-                <div class="peak-num tabular">2 дня</div>
-                <div class="peak-desc">обычная длительность пика</div>
+              <div class="mini-kpi">
+                <div class="mini-kpi-label">Тёплых на 1 горячую</div>
+                <div class="mini-kpi-val tabular" id="period-ratio">9,8 : 1</div>
+                <div class="mini-kpi-delta is-base" id="period-name-note">Август 2026</div>
               </div>
             </div>
+
+            <div class="chart-legend">
+              <div class="legend-items">
+                <span class="legend-item"><span class="swatch" style="background:#00b3dd"></span>Тёплые</span>
+                <span class="legend-item"><span class="swatch" style="background:#dd90d8"></span>Горячие</span>
+              </div>
+              <span>Клик по столбцу меняет месяц</span>
+            </div>
+
+            <svg class="chart-svg" viewBox="0 0 420 226" role="group" aria-label="Интерактивная столбчатая диаграмма динамики тёплых контактов и горячих заявок за июнь, июль и август 2026 года">
+              <!-- Grid lines: y=190 (0), y=150 (50), y=110 (100), y=70 (150), y=30 (200); scale = 0.8 px/unit -->
+              <line x1="42" y1="30" x2="408" y2="30" stroke="rgba(255,255,255,0.09)" stroke-dasharray="4 4" />
+              <line x1="42" y1="70" x2="408" y2="70" stroke="rgba(255,255,255,0.09)" stroke-dasharray="4 4" />
+              <line x1="42" y1="110" x2="408" y2="110" stroke="rgba(255,255,255,0.09)" stroke-dasharray="4 4" />
+              <line x1="42" y1="150" x2="408" y2="150" stroke="rgba(255,255,255,0.09)" stroke-dasharray="4 4" />
+              <line x1="42" y1="190" x2="408" y2="190" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+
+              <!-- Y-axis ticks -->
+              <text x="34" y="34" text-anchor="end" font-family="Roboto Mono, monospace" font-size="11" fill="#6a6b6b">200</text>
+              <text x="34" y="74" text-anchor="end" font-family="Roboto Mono, monospace" font-size="11" fill="#6a6b6b">150</text>
+              <text x="34" y="114" text-anchor="end" font-family="Roboto Mono, monospace" font-size="11" fill="#6a6b6b">100</text>
+              <text x="34" y="154" text-anchor="end" font-family="Roboto Mono, monospace" font-size="11" fill="#6a6b6b">50</text>
+              <text x="34" y="194" text-anchor="end" font-family="Roboto Mono, monospace" font-size="11" fill="#6a6b6b">0</text>
+
+              <!-- June: warm 92 (h=73.6, y=116.4), hot 9 (h=7.2, y=182.8) -->
+              <g class="bar-group is-inactive" data-chart-period="june" role="button" tabindex="0" aria-pressed="false" aria-label="Показать данные за июнь: 92 тёплых, 9 горячих">
+                <rect class="bar-hit" x="52" y="14" width="102" height="204" rx="10" fill="transparent" />
+                <rect class="bar-rect" x="65" y="116.4" width="34" height="73.6" rx="4" fill="#00b3dd" />
+                <text class="bar-num" x="82" y="108" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="13" font-weight="400" fill="#f5f5f7">92</text>
+                <rect class="bar-rect" x="107" y="182.8" width="30" height="7.2" rx="3" fill="#dd90d8" />
+                <text class="bar-num" x="122" y="175" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="12" font-weight="400" fill="#dd90d8">9</text>
+                <text class="bar-month" x="103" y="210" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" font-weight="400" fill="#9f9fa0">ИЮНЬ</text>
+              </g>
+
+              <!-- July: warm 127 (h=101.6, y=88.4), hot 14 (h=11.2, y=178.8) -->
+              <g class="bar-group is-inactive" data-chart-period="july" role="button" tabindex="0" aria-pressed="false" aria-label="Показать данные за июль: 127 тёплых, 14 горячих">
+                <rect class="bar-hit" x="173" y="14" width="102" height="204" rx="10" fill="transparent" />
+                <rect class="bar-rect" x="186" y="88.4" width="34" height="101.6" rx="4" fill="#00b3dd" />
+                <text class="bar-num" x="203" y="80" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="13" font-weight="400" fill="#f5f5f7">127</text>
+                <rect class="bar-rect" x="228" y="178.8" width="30" height="11.2" rx="3" fill="#dd90d8" />
+                <text class="bar-num" x="243" y="171" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="12" font-weight="400" fill="#dd90d8">14</text>
+                <text class="bar-month" x="224" y="210" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" font-weight="400" fill="#9f9fa0">ИЮЛЬ</text>
+              </g>
+
+              <!-- August: warm 176 (h=140.8, y=49.2), hot 18 (h=14.4, y=175.6) -->
+              <g class="bar-group is-active" data-chart-period="august" role="button" tabindex="0" aria-pressed="true" aria-label="Показать данные за август: 176 тёплых, 18 горячих">
+                <rect class="bar-hit" x="294" y="14" width="102" height="204" rx="10" fill="rgba(255,255,255,0.06)" />
+                <rect class="bar-rect" x="307" y="49.2" width="34" height="140.8" rx="4" fill="#00b3dd" />
+                <text class="bar-num" x="324" y="41" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="13" font-weight="500" fill="#ffffff">176</text>
+                <rect class="bar-rect" x="349" y="175.6" width="30" height="14.4" rx="3" fill="#dd90d8" />
+                <text class="bar-num" x="364" y="168" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="12" font-weight="500" fill="#dd90d8">18</text>
+                <text class="bar-month" x="345" y="210" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" font-weight="500" fill="#ffffff">АВГУСТ</text>
+              </g>
+            </svg>
           </div>
 
-          <div class="timeline-box">
-            <div class="box-title">
-              <span>Суточный профиль потока</span>
-              <span class="badge badge-primary">7 дней в неделю</span>
+          <div class="flow-right">
+            <div class="feature-tile tile-orchid">
+              <div class="tile-head">
+                <h3 class="tile-heading">Пики живого запуска</h3>
+                <span class="badge badge-mono-dark">2 дня пика</span>
+              </div>
+              <div class="peak-grid">
+                <div class="peak-item">
+                  <div class="peak-num tabular">420</div>
+                  <div class="peak-desc">новых контактов в день (среднее)</div>
+                </div>
+                <div class="peak-item">
+                  <div class="peak-num tabular">690</div>
+                  <div class="peak-desc">максимальный пик за день</div>
+                </div>
+                <div class="peak-item">
+                  <div class="peak-num tabular">86</div>
+                  <div class="peak-desc">пик горячих заявок за день</div>
+                </div>
+                <div class="peak-item">
+                  <div class="peak-num tabular">2 дня</div>
+                  <div class="peak-desc">обычная длительность пика</div>
+                </div>
+              </div>
             </div>
-            <p style="font-size:12.5px; color:var(--text-secondary);">Основная волна обращений приходится на 4-часовое вечернее окно после вебинаров и работы.</p>
-            <div class="timeline-track" role="img" aria-label="24-часовая шкала: 64% обращений приходят в вечернее окно с 18:30 до 22:30, 36% — в остальное время суток">
-              <div class="tl-seg-day"></div>
-              <div class="tl-seg-peak">64%</div>
-              <div class="tl-seg-night"></div>
-            </div>
-            <div class="timeline-ticks tabular">
-              <span class="t-0">00:00</span>
-              <span class="t-12">12:00</span>
-              <span class="t-1830">18:30</span>
-              <span class="t-24">24:00</span>
-            </div>
-            <div class="timeline-split">
-              <span class="split-prime"><strong>64%</strong> — с 18:30 до 22:30</span>
-              <span class="split-rest">36% — остальное время</span>
+
+            <div class="timeline-box">
+              <div>
+                <div class="tile-head" style="margin-bottom:8px;">
+                  <span class="mono-label" style="color:var(--color-cloud)">Суточный профиль</span>
+                  <span class="badge badge-mono-light">7 дней в неделю</span>
+                </div>
+                <p style="font-size:13.5px; font-weight:300; color:var(--color-ash);">Основная волна обращений приходится на 4-часовое вечернее окно после вебинаров и работы.</p>
+                <div class="timeline-track" role="img" aria-label="24-часовая шкала: 64% обращений приходят в вечернее окно с 18:30 до 22:30, 36% — в остальное время суток">
+                  <div class="tl-seg-day"></div>
+                  <div class="tl-seg-peak">64%</div>
+                  <div class="tl-seg-night"></div>
+                </div>
+                <div class="timeline-ticks tabular">
+                  <span class="t-0">00:00</span>
+                  <span class="t-12">12:00</span>
+                  <span class="t-1830">18:30</span>
+                  <span class="t-24">24:00</span>
+                </div>
+              </div>
+              <div class="timeline-split">
+                <span class="split-prime"><strong>64%</strong> — с 18:30 до 22:30</span>
+                <span class="split-rest">36% — остальное время</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1918,312 +2170,322 @@
     </section>
 
     <!-- БЛОК 3. Почему аутсорсинг тормозит продажи -->
-    <section class="block" aria-labelledby="block-outsource-title">
-      <div class="block-head">
-        <div class="block-head-text">
-          <span class="step-label">Блок 3 · Диагноз аутсорсинга</span>
-          <h2 class="block-title" id="block-outsource-title">Почему аутсорсинг тормозит продажи</h2>
-          <p class="block-subtitle">Подрядчик демонстрирует высокую операционную активность, но проваливает скорость первого касания.</p>
-        </div>
-      </div>
-
-      <div class="compare-grid">
-        <div class="compare-panel is-ops">
-          <div class="panel-title">
-            <span>Загрузка команды подрядчика</span>
-            <span class="badge badge-primary">Усилия есть</span>
-          </div>
-          <p class="panel-sub">Фактические показатели текущей аутсорсинговой команды за период.</p>
-          <div class="ops-grid">
-            <div class="ops-item">
-              <div class="ops-val tabular">12</div>
-              <div class="ops-label">менеджеров в штате подрядчика</div>
-            </div>
-            <div class="ops-item">
-              <div class="ops-val tabular">9,2</div>
-              <div class="ops-label">менеджеров в смене в среднем</div>
-            </div>
-            <div class="ops-item">
-              <div class="ops-val tabular">6,2 ч</div>
-              <div class="ops-label">зафиксированная активность / день</div>
-            </div>
-            <div class="ops-item">
-              <div class="ops-val tabular">128 мин</div>
-              <div class="ops-label">телефон полностью (вкл. гудки)</div>
-            </div>
-            <div class="ops-item">
-              <div class="ops-val tabular">96</div>
-              <div class="ops-label">попыток звонка / менеджер / день</div>
-            </div>
-            <div class="ops-item">
-              <div class="ops-val tabular">118</div>
-              <div class="ops-label">сообщений / менеджер / день</div>
-            </div>
+    <section class="band is-obsidian" aria-labelledby="block-outsource-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="mono-label section-eyebrow">03 · Диагноз аутсорсинга</span>
+            <h2 class="section-title" id="block-outsource-title">Почему аутсорсинг тормозит продажи</h2>
+            <p class="section-subtitle">Подрядчик демонстрирует высокую операционную активность, но проваливает скорость первого касания.</p>
           </div>
         </div>
 
-        <div class="compare-panel is-sla">
-          <div class="panel-title">
-            <span>Скорость обработки (SLA)</span>
-            <span class="badge badge-deficit">Ключевая боль</span>
+        <div class="compare-grid">
+          <div class="surface-graphite">
+            <div class="panel-head">
+              <h3 class="panel-title">Загрузка подрядчика</h3>
+              <span class="badge badge-mono-light">Усилия есть</span>
+            </div>
+            <p class="panel-sub">Фактические показатели текущей аутсорсинговой команды.</p>
+            <div class="ops-grid">
+              <div class="ops-item">
+                <div class="ops-val tabular">12</div>
+                <div class="ops-label">менеджеров в штате подрядчика</div>
+              </div>
+              <div class="ops-item">
+                <div class="ops-val tabular">9,2</div>
+                <div class="ops-label">менеджеров в смене в среднем</div>
+              </div>
+              <div class="ops-item">
+                <div class="ops-val tabular">6,2 ч</div>
+                <div class="ops-label">зафиксированная активность / день</div>
+              </div>
+              <div class="ops-item">
+                <div class="ops-val tabular">128 мин</div>
+                <div class="ops-label">телефон полностью (вкл. гудки)</div>
+              </div>
+              <div class="ops-item">
+                <div class="ops-val tabular">96</div>
+                <div class="ops-label">попыток звонка / менеджер / день</div>
+              </div>
+              <div class="ops-item">
+                <div class="ops-val tabular">118</div>
+                <div class="ops-label">сообщений / менеджер / день</div>
+              </div>
+            </div>
           </div>
-          <p class="panel-sub">При медиане 8 ч 40 мин вечерний клиент получает ответ только утром.</p>
 
-          <div class="sla-hero">
-            <div>
-              <div class="sla-hero-val tabular">8 ч 40 мин</div>
-              <div class="sla-hero-label">медиана первого касания</div>
+          <div class="surface-chrome">
+            <div class="panel-head">
+              <h3 class="panel-title">Скорость обработки</h3>
+              <span class="badge badge-deficit">Ключевая боль</span>
             </div>
-            <span class="badge badge-deficit">критичное отставание</span>
-          </div>
+            <p class="panel-sub">При медиане 8 ч 40 мин вечерний клиент получает ответ только утром.</p>
 
-          <div class="sla-list">
-            <div>
-              <div class="sla-row-head">
-                <span class="sla-row-name">Ответ клиенту за 15 минут</span>
-                <span class="sla-row-val tabular">6%</span>
+            <div class="sla-hero">
+              <div>
+                <div class="sla-hero-val tabular">8 ч 40 мин</div>
+                <div class="sla-hero-label">медиана первого касания</div>
               </div>
-              <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill is-red" style="width: 6%"></div>
-              </div>
+              <span class="badge badge-deficit">провал SLA</span>
             </div>
 
-            <div>
-              <div class="sla-row-head">
-                <span class="sla-row-name">Ответ за 3 рабочих часа</span>
-                <span class="sla-row-val is-warn tabular">34%</span>
+            <div class="sla-list">
+              <div>
+                <div class="sla-row-head">
+                  <span class="sla-row-name">Ответ клиенту за 15 минут</span>
+                  <span class="sla-row-val tabular">6%</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill is-deficit" style="width: 6%"></div>
+                </div>
               </div>
-              <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill is-amber" style="width: 34%"></div>
-              </div>
-            </div>
 
-            <div>
-              <div class="sla-row-head">
-                <span class="sla-row-name">Первичная реакция только ботом</span>
-                <span class="sla-row-val tabular">65%</span>
+              <div>
+                <div class="sla-row-head">
+                  <span class="sla-row-name">Ответ за 3 рабочих часа</span>
+                  <span class="sla-row-val tabular" style="color:var(--color-orchid-bloom)">34%</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill is-orchid" style="width: 34%"></div>
+                </div>
               </div>
-              <div class="bar-track" aria-hidden="true">
-                <div class="bar-fill is-red" style="width: 65%"></div>
+
+              <div>
+                <div class="sla-row-head">
+                  <span class="sla-row-name">Первичная реакция только ботом</span>
+                  <span class="sla-row-val tabular">65%</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill is-deficit" style="width: 65%"></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="callout-strip">
-        <strong>Главный дисбаланс:</strong> при <strong>12&nbsp;сотрудниках</strong> в&nbsp;штате подрядчика на&nbsp;<strong>65%</strong> входящих сообщений сначала отвечает только автоматика, человек подключается позже или не&nbsp;подключается вообще. Проблема не&nbsp;в&nbsp;численности команды, а&nbsp;в&nbsp;отсутствии фокуса на&nbsp;вечерний прайм-тайм 18:30–22:30.
+        <div class="callout-strip">
+          <strong>Главный дисбаланс:</strong> при <strong>12&nbsp;сотрудниках</strong> в&nbsp;штате подрядчика на&nbsp;<strong>65%</strong> входящих сообщений сначала отвечает только автоматика, человек подключается позже или не&nbsp;подключается вообще. Проблема не&nbsp;в&nbsp;численности команды, а&nbsp;в&nbsp;отсутствии фокуса на&nbsp;вечерний прайм-тайм 18:30–22:30.
+        </div>
       </div>
     </section>
 
     <!-- БЛОК 4. Воронка продаж -->
-    <section class="block" aria-labelledby="block-funnel-title">
-      <div class="block-head">
-        <div class="block-head-text">
-          <span class="step-label">Блок 4 · Цена задержки</span>
-          <h2 class="block-title" id="block-funnel-title">Воронка продаж (на 100 обращений)</h2>
-          <p class="block-subtitle">Сравните, сколько клиентов доходят до полной оплаты за 14 дней из тёплых контактов и горячих заявок.</p>
-        </div>
-        <div class="segmented" role="group" aria-label="Тип обращений в воронке">
-          <button type="button" class="seg-btn" data-funnel="warm" aria-pressed="true">Тёплые контакты</button>
-          <button type="button" class="seg-btn" data-funnel="hot" aria-pressed="false">Горячие заявки</button>
-        </div>
-      </div>
-
-      <div class="funnel-body">
-        <div class="funnel-stages" aria-live="polite">
-          <div class="stage-row">
-            <div class="stage-meta">
-              <span class="stage-name">1. Начали диалог</span>
-              <span class="stage-num tabular" id="funnel-val-0">64 <span>из 100</span></span>
-            </div>
-            <div class="stage-track">
-              <div class="stage-fill tabular" id="funnel-bar-0" style="width: 64%">64%</div>
-              <span class="stage-out-label tabular" id="funnel-out-0" hidden>64%</span>
-            </div>
+    <section class="band is-abyss" aria-labelledby="block-funnel-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="mono-label section-eyebrow">04 · Цена задержки</span>
+            <h2 class="section-title" id="block-funnel-title">Воронка продаж (на 100 обращений)</h2>
+            <p class="section-subtitle">Сравните, сколько клиентов доходят до полной оплаты за 14 дней из тёплых контактов и горячих заявок.</p>
           </div>
-
-          <div class="stage-row">
-            <div class="stage-meta">
-              <span class="stage-name">2. Оформили заказ или внесли деньги</span>
-              <span class="stage-num tabular" id="funnel-val-1">18 <span>из 100</span></span>
-            </div>
-            <div class="stage-track">
-              <div class="stage-fill tabular" id="funnel-bar-1" style="width: 18%">18%</div>
-              <span class="stage-out-label tabular" id="funnel-out-1" hidden>18%</span>
-            </div>
-          </div>
-
-          <div class="stage-row">
-            <div class="stage-meta">
-              <span class="stage-name">3. Полностью оплатили за 14 дней</span>
-              <span class="stage-num tabular" id="funnel-val-2">7 <span>из 100</span></span>
-            </div>
-            <div class="stage-track">
-              <div class="stage-fill is-narrow tabular" id="funnel-bar-2" style="width: 7%"></div>
-              <span class="stage-out-label tabular" id="funnel-out-2">7%</span>
-            </div>
+          <div class="segmented" role="group" aria-label="Тип обращений в воронке">
+            <button type="button" class="seg-btn" data-funnel="warm" aria-pressed="true">Тёплые контакты</button>
+            <button type="button" class="seg-btn" data-funnel="hot" aria-pressed="false">Горячие заявки</button>
           </div>
         </div>
 
-        <aside class="funnel-insight" id="funnel-insight" aria-live="polite">
-          <div>
-            <div class="badge badge-primary" id="funnel-badge" style="margin-bottom:10px;">Тёплые контакты</div>
-            <div class="insight-mult tabular" id="funnel-mult">7 из 100</div>
-            <p class="insight-text" id="funnel-text" style="margin-top:8px;">
-              Из 100 тёплых контактов <strong>7 полностью оплачивают за 14&nbsp;дней</strong>. Переключите на «Горячие заявки», чтобы увидеть цену потери скорости: горячие конвертируются в оплату <strong>в&nbsp;6&nbsp;раз лучше</strong> (43% против 7%).
-            </p>
+        <div class="funnel-body">
+          <div class="surface-graphite funnel-stages" aria-live="polite">
+            <div class="stage-row">
+              <div class="stage-meta">
+                <span class="stage-name">1. Начали диалог</span>
+                <span class="stage-num tabular" id="funnel-val-0">64 <span>из 100</span></span>
+              </div>
+              <div class="stage-track">
+                <div class="stage-fill tabular" id="funnel-bar-0" style="width: 64%">64%</div>
+                <span class="stage-out-label tabular" id="funnel-out-0" hidden>64%</span>
+              </div>
+            </div>
+
+            <div class="stage-row">
+              <div class="stage-meta">
+                <span class="stage-name">2. Оформили заказ или внесли деньги</span>
+                <span class="stage-num tabular" id="funnel-val-1">18 <span>из 100</span></span>
+              </div>
+              <div class="stage-track">
+                <div class="stage-fill tabular" id="funnel-bar-1" style="width: 18%">18%</div>
+                <span class="stage-out-label tabular" id="funnel-out-1" hidden>18%</span>
+              </div>
+            </div>
+
+            <div class="stage-row">
+              <div class="stage-meta">
+                <span class="stage-name">3. Полностью оплатили за 14 дней</span>
+                <span class="stage-num tabular" id="funnel-val-2">7 <span>из 100</span></span>
+              </div>
+              <div class="stage-track">
+                <div class="stage-fill is-narrow tabular" id="funnel-bar-2" style="width: 7%"></div>
+                <span class="stage-out-label tabular" id="funnel-out-2">7%</span>
+              </div>
+            </div>
           </div>
-          <div class="compare-chips tabular">
-            <span class="chip">Тёплые: 64 → 18 → 7</span>
-            <span class="chip">Горячие: 82 → 61 → 43</span>
-          </div>
-        </aside>
+
+          <aside class="funnel-insight" id="funnel-insight" aria-live="polite">
+            <div>
+              <div class="badge badge-mono-dark" id="funnel-badge" style="margin-bottom:14px;">Тёплые контакты</div>
+              <div class="insight-mult tabular" id="funnel-mult">7 из 100</div>
+              <p class="insight-text" id="funnel-text">
+                Из 100 тёплых контактов <strong>7 полностью оплачивают за 14&nbsp;дней</strong>. Переключите на «Горячие заявки», чтобы увидеть цену потери скорости: горячие конвертируются в оплату <strong>в&nbsp;6&nbsp;раз лучше</strong> (43% против 7%).
+              </p>
+            </div>
+            <div class="compare-chips tabular">
+              <span class="chip">Тёплые: 64 → 18 → 7</span>
+              <span class="chip">Горячие: 82 → 61 → 43</span>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- БЛОК 5. Интерактивный калькулятор штата и смены -->
-    <section class="block" aria-labelledby="block-calc-title">
-      <div class="block-head">
-        <div class="block-head-text">
-          <span class="step-label">Блок 5 · Расчёт команды</span>
-          <h2 class="block-title" id="block-calc-title">Интерактивный калькулятор штата и смены</h2>
-          <p class="block-subtitle">Подвигайте ползунок или выберите сценарий, чтобы оценить нагрузку на одного менеджера при текущем потоке.</p>
-        </div>
-      </div>
-
-      <div class="assumptions">
-        <span class="assumption-pill">Поток: <strong class="tabular">48 ч / день</strong> полезной работы</span>
-        <span class="assumption-pill">Норма штатного: <strong class="tabular">7 ч / смену</strong></span>
-        <span class="assumption-pill">Режим: <strong class="tabular">7 дней в неделю</strong></span>
-      </div>
-
-      <div class="calc-panel">
-        <div class="calc-top">
-          <label for="shift-slider" class="calc-label">Менеджеров в смене (ежедневно): <span id="slider-inline-val" class="tabular" style="color:var(--primary)">7</span></label>
-          <div class="preset-row" role="group" aria-label="Быстрые сценарии">
-            <button type="button" class="preset-btn is-deficit" data-preset="6" aria-pressed="false">6 — Дефицит</button>
-            <button type="button" class="preset-btn is-balance" data-preset="7" aria-pressed="true">7 — Баланс</button>
-            <button type="button" class="preset-btn is-reserve" data-preset="9" aria-pressed="false">9 — Резерв</button>
+    <section class="band is-obsidian" aria-labelledby="block-calc-title">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:20px;">
+          <div class="section-head-copy">
+            <span class="mono-label section-eyebrow">05 · Расчёт команды</span>
+            <h2 class="section-title" id="block-calc-title">Интерактивный калькулятор штата и смены</h2>
+            <p class="section-subtitle">Подвигайте ползунок или выберите сценарий, чтобы оценить нагрузку на одного менеджера при текущем потоке.</p>
           </div>
         </div>
 
-        <div class="slider-wrap">
-          <input type="range" id="shift-slider" class="shift-slider" min="4" max="12" step="1" value="7" aria-valuemin="4" aria-valuemax="12" aria-valuenow="7" aria-label="Количество менеджеров в смене от 4 до 12" />
-          <div class="slider-ticks tabular" id="slider-ticks" aria-hidden="true">
-            <span data-tick="4">4</span>
-            <span data-tick="5">5</span>
-            <span data-tick="6">6</span>
-            <span data-tick="7" class="is-current">7</span>
-            <span data-tick="8">8</span>
-            <span data-tick="9">9</span>
-            <span data-tick="10">10</span>
-            <span data-tick="11">11</span>
-            <span data-tick="12">12</span>
+        <div class="assumptions">
+          <span class="assumption-pill">Поток: <strong class="tabular">48 ч / день</strong></span>
+          <span class="assumption-pill">Норма штатного: <strong class="tabular">7 ч / смену</strong></span>
+          <span class="assumption-pill">Режим: <strong class="tabular">7 дней в неделю</strong></span>
+        </div>
+
+        <div class="surface-chrome calc-panel">
+          <div class="calc-top">
+            <label for="shift-slider" class="calc-label">Менеджеров в смене (ежедневно): <span id="slider-inline-val" class="tabular">7</span></label>
+            <div class="preset-row" role="group" aria-label="Быстрые сценарии">
+              <button type="button" class="preset-btn is-deficit" data-preset="6" aria-pressed="false">6 — Дефицит</button>
+              <button type="button" class="preset-btn is-balance" data-preset="7" aria-pressed="true">7 — Баланс</button>
+              <button type="button" class="preset-btn is-reserve" data-preset="9" aria-pressed="false">9 — Резерв</button>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <input type="range" id="shift-slider" class="shift-slider" min="4" max="12" step="1" value="7" aria-valuemin="4" aria-valuemax="12" aria-valuenow="7" aria-label="Количество менеджеров в смене от 4 до 12" />
+            <div class="slider-ticks tabular" id="slider-ticks" aria-hidden="true">
+              <span data-tick="4">4</span>
+              <span data-tick="5">5</span>
+              <span data-tick="6">6</span>
+              <span data-tick="7" class="is-current">7</span>
+              <span data-tick="8">8</span>
+              <span data-tick="9">9</span>
+              <span data-tick="10">10</span>
+              <span data-tick="11">11</span>
+              <span data-tick="12">12</span>
+            </div>
+          </div>
+
+          <div class="calc-readout" aria-live="polite">
+            <div class="readout-card">
+              <div class="readout-label">В смене ежедневно</div>
+              <div class="readout-val tabular" id="calc-managers">7</div>
+              <div class="readout-sub">менеджеров</div>
+            </div>
+            <div class="readout-card">
+              <div class="readout-label">Нагрузка на 1 чел.</div>
+              <div class="readout-val tabular" id="calc-load">6,9 ч</div>
+              <div class="readout-sub">из нормы 7,0 ч / день</div>
+            </div>
+            <div class="readout-card">
+              <div class="readout-label">Загрузка от нормы</div>
+              <div class="readout-val tabular" id="calc-util">98%</div>
+              <div class="readout-sub">48 ÷ (M × 7)</div>
+            </div>
+            <div class="status-box is-balance" id="calc-status-box">
+              <div><span class="badge badge-balance" id="calc-status-badge">Баланс</span></div>
+              <div class="status-comment" id="calc-status-comment">Оптимальная загрузка (6,0–6,9 ч/смену) под текущий поток 48 ч/день без перегруза и лишнего простоя.</div>
+            </div>
+          </div>
+
+          <div class="capacity-wrap" aria-hidden="true">
+            <div class="capacity-head">
+              <span>Шкала загрузки смены относительно нормы 7 ч</span>
+              <span class="tabular" id="calc-bar-caption">98% от нормы</span>
+            </div>
+            <div class="capacity-track">
+              <div class="capacity-fill is-balance" id="calc-capacity-fill" style="width: 54.4%"></div>
+              <div class="capacity-marker"></div>
+            </div>
+            <div class="capacity-scale tabular">
+              <span class="mark-zero">0%</span>
+              <span class="mark-norm">100% норма (7 ч)</span>
+              <span class="mark-max">180%</span>
+            </div>
           </div>
         </div>
 
-        <div class="calc-readout" aria-live="polite">
-          <div class="readout-card">
-            <div class="readout-label">В смене ежедневно</div>
-            <div class="readout-val tabular" id="calc-managers">7</div>
-            <div class="readout-sub">менеджеров</div>
+        <div class="staff-summary">
+          <div class="staff-card">
+            <div class="staff-num tabular">7 чел.</div>
+            <div class="staff-title">В смене ежедневно</div>
+            <div class="staff-formula tabular">48 ÷ 7 ≈ 6,86 → округляем до 7 менеджеров в смене без выходных</div>
           </div>
-          <div class="readout-card">
-            <div class="readout-label">Нагрузка на 1 менеджера</div>
-            <div class="readout-val tabular" id="calc-load">6,9 ч</div>
-            <div class="readout-sub">из нормы 7,0 ч / день</div>
+          <div class="staff-card is-core">
+            <div class="staff-num tabular">10 чел.</div>
+            <div class="staff-title">Базовый штат (график 5/2)</div>
+            <div class="staff-formula tabular">6,86 × 7 ÷ 5 = 9,6 → 10 чел.<br />При 6/1: 8 чел. (при смене 7 — 9 чел.)</div>
           </div>
-          <div class="readout-card">
-            <div class="readout-label">Загрузка от нормы (7 ч)</div>
-            <div class="readout-val tabular" id="calc-util">98%</div>
-            <div class="readout-sub">48 ÷ (M × 7)</div>
+          <div class="staff-card is-final">
+            <div class="staff-num tabular">12 чел.</div>
+            <div class="staff-title">С резервом (+20% к 5/2)</div>
+            <div class="staff-formula tabular">10 × 1,2 = 12 чел. на отпуска, болезни и пики запусков (как у подрядчика, но с вечерним фокусом)</div>
           </div>
-          <div class="status-box is-balance" id="calc-status-box">
-            <div><span class="badge badge-balance" id="calc-status-badge">Баланс</span></div>
-            <div class="status-comment" id="calc-status-comment">Оптимальная загрузка под текущий поток 48 ч/день без перегруза и лишнего простоя.</div>
-          </div>
-        </div>
-
-        <div class="capacity-wrap" aria-hidden="true">
-          <div class="capacity-head">
-            <span>Шкала загрузки смены относительно нормы 7 ч</span>
-            <span class="tabular" id="calc-bar-caption">98% от нормы</span>
-          </div>
-          <div class="capacity-track">
-            <div class="capacity-fill is-balance" id="calc-capacity-fill" style="width: 54.4%"></div>
-            <div class="capacity-marker"></div>
-          </div>
-          <div class="capacity-scale tabular">
-            <span class="mark-zero">0%</span>
-            <span class="mark-norm">100% норма (7 ч)</span>
-            <span class="mark-max">180%</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="staff-summary">
-        <div class="staff-card">
-          <div class="staff-num tabular">7 чел.</div>
-          <div class="staff-title">В смене ежедневно</div>
-          <div class="staff-formula tabular">48 ÷ 7 ≈ 6,86 → округляем до 7 менеджеров в смене без выходных</div>
-        </div>
-        <div class="staff-card is-core">
-          <div class="staff-num tabular">10 чел.</div>
-          <div class="staff-title">Базовый штат (график 5/2)</div>
-          <div class="staff-formula tabular">6,86 × 7 ÷ 5 = 9,6 → 10 чел.<br />При 6/1: 8 чел. (при смене 7 — 9 чел.)</div>
-        </div>
-        <div class="staff-card is-final">
-          <div class="staff-num tabular">12 чел.</div>
-          <div class="staff-title">С резервом (+20% к 5/2)</div>
-          <div class="staff-formula tabular">10 × 1,2 = 12 чел. на отпуска, болезни и пики запусков (как у подрядчика, но с вечерним фокусом)</div>
         </div>
       </div>
     </section>
 
     <!-- БЛОК 6. Управленческий вывод и план перехода -->
-    <section class="block decision-section" id="decision-section" tabindex="-1" aria-labelledby="block-decision-title">
-      <div class="block-head">
-        <div class="block-head-text">
-          <span class="step-label">Блок 6 · Решение</span>
-          <h2 class="block-title" id="block-decision-title">Управленческий вывод и план перехода</h2>
-          <p class="block-subtitle">Краткий ответ на 3 вопроса коммерческого директора NovaSkill.</p>
-        </div>
-        <span class="badge badge-balance">Рекомендация: переходить</span>
-      </div>
-
-      <div class="decision-grid">
-        <div class="decision-card is-answer">
-          <span class="decision-q">1. Переходить ли?</span>
-          <h3 class="decision-h">Да — поэтапно, за 1–2 месяца</h3>
-          <p class="decision-p">
-            Гибридный переход снижает риск просадки во время ближайших живых запусков и позволяет безболезненно выстроить собственные вечерние смены.
-          </p>
+    <section class="band is-abyss decision-section" id="decision-section" tabindex="-1" aria-labelledby="block-decision-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="mono-label section-eyebrow">06 · Решение</span>
+            <h2 class="section-title" id="block-decision-title">Управленческий вывод и план перехода</h2>
+            <p class="section-subtitle">Краткий ответ на 3 вопроса коммерческого директора NovaSkill.</p>
+          </div>
+          <span class="badge badge-balance">Рекомендация: переходить</span>
         </div>
 
-        <div class="decision-card">
-          <span class="decision-q">2. Почему?</span>
-          <h3 class="decision-h">Теряем выручку на скорости вечера</h3>
-          <p class="decision-p">
-            Поток вырос на <strong>+91%</strong> (тёплые) и <strong>+100%</strong> (горячие). При <strong>64%</strong> вечерних лидов (18:30–22:30) подрядчик даёт медиану <strong>8 ч 40 мин</strong> (лишь 6% за 15 мин, 65% — сначала бот), а горячие заявки оплачивают <strong>в&nbsp;6&nbsp;раз чаще</strong> (43% против 7%).
-          </p>
-        </div>
+        <div class="decision-grid">
+          <div class="decision-card is-iris">
+            <span class="decision-q">1. Переходить ли?</span>
+            <h3 class="decision-h">Да — поэтапно, за 1–2 месяца</h3>
+            <p class="decision-p">
+              Гибридный переход снижает риск просадки во время ближайших живых запусков и позволяет безболезненно выстроить собственные вечерние смены.
+            </p>
+          </div>
 
-        <div class="decision-card">
-          <span class="decision-q">3. Каким способом?</span>
-          <h3 class="decision-h">Ядро 10 чел. → резерв до 12 чел.</h3>
-          <ol class="plan-list">
-            <li><strong>Набрать ядро из 10 менеджеров (5/2)</strong> со сдвигом смен под 18:30–22:30 — это даст <strong>7 человек в смене</strong> и закроет базовые 48 ч/день.</li>
-            <li><strong>Заложить резерв до 12 человек</strong> на отпуска, болезни и 2-дневные пики. На период адаптации оставлять аутсорсинг только на подхват пиков (420–690 лидов/день).</li>
-          </ol>
+          <div class="decision-card is-orchid">
+            <span class="decision-q">2. Почему?</span>
+            <h3 class="decision-h">Теряем выручку на скорости вечера</h3>
+            <p class="decision-p">
+              Поток вырос на <strong>+91%</strong> (тёплые) и <strong>+100%</strong> (горячие). При <strong>64%</strong> вечерних лидов (18:30–22:30) подрядчик даёт медиану <strong>8 ч 40 мин</strong> (лишь 6% за 15 мин, 65% — сначала бот), а горячие заявки оплачивают <strong>в&nbsp;6&nbsp;раз чаще</strong> (43% против 7%).
+            </p>
+          </div>
+
+          <div class="decision-card is-periwinkle">
+            <span class="decision-q">3. Каким способом?</span>
+            <h3 class="decision-h">Ядро 10 чел. → резерв до 12 чел.</h3>
+            <ol class="plan-list">
+              <li><strong>Набрать ядро из 10 менеджеров (5/2)</strong> со сдвигом смен под 18:30–22:30 — это даст <strong>7 человек в смене</strong> и закроет базовые 48 ч/день.</li>
+              <li><strong>Заложить резерв до 12 человек</strong> на отпуска, болезни и 2-дневные пики. На период адаптации оставлять аутсорсинг только на подхват пиков (420–690 лидов/день).</li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
-
-    <footer class="footer">
-      NovaSkill · Интерактивный отчёт по условным данным CRM, телефонии и платформы курса (июнь–август 2026) · Без бэкенда и сборки
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      NovaSkill · Интерактивный отчёт по условным данным CRM, телефонии и платформы курса (июнь–август 2026) · Без бэкенда и сборки
+    </div>
+  </footer>
 
   <!-- Модальное окно рекомендации -->
   <div class="modal-backdrop" id="recommendation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
@@ -2247,8 +2509,13 @@
         </div>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="modal-dismiss-btn">Закрыть</button>
-        <button type="button" class="btn-primary" id="modal-jump-btn">К плану перехода</button>
+        <button type="button" class="btn-ghost" id="modal-dismiss-btn">Закрыть</button>
+        <button type="button" class="btn-primary" id="modal-jump-btn">
+          К плану перехода
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </button>
       </div>
     </div>
   </div>
@@ -2257,7 +2524,7 @@
     (() => {
       'use strict';
 
-      // Единый источник данных (строго по разделу 3 и 4 спецификации NovaSkill)
+      // Единый источник данных (строго по разделам 3 и 4 спецификации NovaSkill)
       const DATA = {
         periods: {
           june: {
@@ -2291,7 +2558,6 @@
         funnel: {
           warm: {
             badge: 'Тёплые контакты',
-            badgeClass: 'badge badge-primary',
             mult: '7 из 100',
             values: [64, 18, 7],
             isHot: false,
@@ -2299,7 +2565,6 @@
           },
           hot: {
             badge: 'Горячие заявки',
-            badgeClass: 'badge badge-hot',
             mult: '×6 выше оплата',
             values: [82, 61, 43],
             isHot: true,
@@ -2347,14 +2612,14 @@
           group.classList.toggle('is-inactive', !active);
           group.setAttribute('aria-pressed', String(active));
           const hit = group.querySelector('.bar-hit');
-          if (hit) hit.setAttribute('fill', active ? '#eff6ff' : 'transparent');
+          if (hit) hit.setAttribute('fill', active ? 'rgba(255,255,255,0.06)' : 'transparent');
           group.querySelectorAll('.bar-num').forEach((n) => {
-            n.setAttribute('font-weight', active ? '800' : '700');
+            n.setAttribute('font-weight', active ? '500' : '400');
           });
           const label = group.querySelector('.bar-month');
           if (label) {
-            label.setAttribute('font-weight', active ? '700' : '600');
-            label.setAttribute('fill', active ? '#0f172a' : '#475569');
+            label.setAttribute('font-weight', active ? '500' : '400');
+            label.setAttribute('fill', active ? '#ffffff' : '#9f9fa0');
           }
         });
       }
@@ -2390,7 +2655,6 @@
           const outEl = document.getElementById(`funnel-out-${idx}`);
           const isNarrow = val < 18;
           numEl.innerHTML = `${val} <span>из 100</span>`;
-          numEl.classList.toggle('is-hot', item.isHot);
           barEl.style.width = `${val}%`;
           barEl.classList.toggle('is-hot', item.isHot);
           barEl.classList.toggle('is-narrow', isNarrow);
@@ -2401,7 +2665,6 @@
         });
 
         funnelInsight.classList.toggle('is-hot', item.isHot);
-        funnelBadge.className = item.badgeClass;
         funnelBadge.textContent = item.badge;
         funnelMult.textContent = item.mult;
         funnelText.innerHTML = item.text;
@@ -2435,6 +2698,7 @@
             key: 'deficit',
             label: 'Дефицит',
             badgeClass: 'badge badge-deficit',
+            accent: '#ef4444',
             comment: 'Перегруз (≥ 8,0 ч/смену): растёт очередь, падает скорость ответа и теряются вечерние лиды.'
           };
         }
@@ -2443,6 +2707,7 @@
             key: 'balance',
             label: 'Баланс',
             badgeClass: 'badge badge-balance',
+            accent: '#10b981',
             comment: 'Оптимальная загрузка (6,0–6,9 ч/смену) под текущий поток 48 ч/день без перегруза и лишнего простоя.'
           };
         }
@@ -2450,6 +2715,7 @@
           key: 'reserve',
           label: 'Резерв',
           badgeClass: 'badge badge-reserve',
+          accent: '#00b3dd',
           comment: 'Есть запас к базовой нагрузке (≤ 5,3 ч/смену) для сглаживания 2-дневных пиков запусков, но в обычные дни возникает простой.'
         };
       }
@@ -2481,8 +2747,7 @@
 
         // Подсветка трека слайдера
         const trackPct = ((m - 4) / (12 - 4)) * 100;
-        const accent = status.key === 'deficit' ? '#dc2626' : status.key === 'balance' ? '#059669' : '#0284c7';
-        slider.style.setProperty('--track-bg', `linear-gradient(90deg, ${accent} 0%, ${accent} ${trackPct}%, #cbd5e1 ${trackPct}%, #cbd5e1 100%)`);
+        slider.style.setProperty('--track-bg', `linear-gradient(90deg, ${status.accent} 0%, ${status.accent} ${trackPct}%, rgba(255,255,255,0.16) ${trackPct}%, rgba(255,255,255,0.16) 100%)`);
 
         presetBtns.forEach((btn) => {
           btn.setAttribute('aria-pressed', String(Number(btn.dataset.preset) === m));
@@ -2506,6 +2771,7 @@
       const jumpPlanBtn = document.getElementById('modal-jump-btn');
       const decisionSection = document.getElementById('decision-section');
       const mainEl = document.querySelector('main');
+      const headerEl = document.querySelector('header');
       let highlightTimer = null;
 
       function getModalFocusable() {
@@ -2517,6 +2783,7 @@
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
         if (mainEl) mainEl.inert = true;
+        if (headerEl) headerEl.inert = true;
         closeModalBtn.focus();
       }
 
@@ -2525,6 +2792,7 @@
         modal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
         if (mainEl) mainEl.inert = false;
+        if (headerEl) headerEl.inert = false;
         if (restoreFocus) openModalBtn.focus();
       }
 
